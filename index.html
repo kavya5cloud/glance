@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glance video agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm, airy product site in the clean monochrome studio style asked for
+   IDEA a contact sheet of vertical video frames that an agent reads like a page
+   PICTURE a live demo: a link types in, the phone plays, the agent's result streams out beside it
+   COLOUR white ground, near-black ink, warm greys; frames carry all the colour
+   TYPE Inter Tight 300 display + Inter text, JetBrains Mono only for code
+   LAYOUT centred title and connect line over a wide demo stage; then bands: pipeline, pillars, datasets, memory, API, pricing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0d);--ink:light-dark(#141414,#f1f1ef);--mut:light-dark(#6b6b6b,#a3a3a0);--line:light-dark(#e6e6e3,#26262a);--soft:light-dark(#f6f6f4,#151518);--btn:light-dark(#141414,#f1f1ef);--btnink:light-dark(#ffffff,#0c0c0d);--live:#ff4a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:22px;font-weight:400;letter-spacing:-.01em}
+p{margin:0}
+.mut{color:var(--mut)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:60ch;margin-top:16px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+pre{overflow-x:auto;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:10px;background:var(--btn);color:var(--btnink);font:500 15px Inter,sans-serif;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offset:2px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:14px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font:400 24px "Inter Tight",sans-serif;letter-spacing:-.02em;margin-right:auto}
+.links{display:flex;gap:28px;font-size:15.5px}
+.links a:hover{color:var(--mut)}
+@media(max-width:860px){.links{display:none}}
+/* hero */
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(48px,6vw,88px)}
+.htop{text-align:center;max-width:860px;margin:0 auto}
+.htop h1{font-size:clamp(40px,5.4vw,64px)}
+.htop .lede{margin:14px auto 0}
+.connect{display:flex;align-items:center;gap:16px;margin:24px auto 0;max-width:640px;padding:12px 12px 12px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left}
+@media(max-width:600px){.connect{flex-direction:column;align-items:stretch;padding:14px}.copy{justify-content:center}}
+.connect span{flex:1;font-size:15.5px;overflow-wrap:anywhere}
+.connect span b{font-weight:400;color:var(--mut)}
+.copy{flex:none;letter-spacing:.06em;font-size:13px}
+.works{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;font-size:14px;color:var(--mut)}
+.works i{font-style:normal;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+/* stage */
+.stage{margin-top:clamp(28px,3.5vw,44px);border:1px solid var(--line);border-radius:22px;background:var(--soft);padding:clamp(14px,2.4vw,28px)}
+.bar{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px}
+.plat{flex:none;font-size:13px;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.bar input{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;outline:0}
+.bar:focus-within{box-shadow:0 0 0 2px var(--live)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--mut)}
+.tab{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.demo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.phone{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#111;box-shadow:0 0 0 7px #111,0 0 0 8px var(--line);margin:8px}
+.phone canvas{width:100%;height:100%;display:block}
+.phone .ts{position:absolute;left:14px;top:14px;color:#fff;font:500 13px Inter;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.phone .pb{position:absolute;left:0;bottom:0;height:3px;background:#fff;width:0}
+.phone .live{position:absolute;right:14px;top:14px;color:#fff;font:500 12px Inter;background:var(--live);padding:3px 8px;border-radius:6px;opacity:0;transition:opacity .2s}
+.phone.on .live{opacity:1}
+.out{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.out>div{padding:16px 20px;border-top:1px solid var(--line)}
+.out>div:first-child{border-top:0;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}
+.lab{font-size:13px;color:var(--mut);margin-bottom:8px}
+.call{overflow-wrap:anywhere}
+.st{font-size:13px;color:var(--mut);white-space:nowrap}
+.st.done{color:var(--ink)}
+.st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:6px;vertical-align:1px}
+.st.done i{background:#1f9d55}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kf{border:0;padding:0;background:none;cursor:pointer;color:var(--mut);font:13px Inter;text-align:left}
+.kf canvas{width:100%;aspect-ratio:9/16;border-radius:8px;display:block;outline:2px solid transparent;outline-offset:2px}
+.kf[aria-pressed=true] canvas{outline-color:var(--ink)}
+.tr{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tr li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px}
+.tr time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:4px 10px;border-radius:8px;background:var(--soft);font-size:14px}
+.qa b{font-weight:500}
+.s{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.s.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.s{transition:none}}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}.phone{max-width:210px;margin:8px auto}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* pipeline */
+.pipe{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px 20px}
+.pipe li{border-top:1px solid var(--ink);padding-top:16px;position:relative}
+.pipe li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.pipe b{display:block;font:400 20px "Inter Tight",sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+.pipe span{color:var(--mut);font-size:15px}
+/* pillars */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.pil{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:12px;align-content:start}
+.pil svg{width:100%;height:150px;display:block;margin-bottom:8px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+/* datasets */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:400;color:var(--mut);text-align:left;font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mut);font-size:13.5px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+pre.code{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;line-height:1.65}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px}
+.codehead .btn{min-height:36px;padding:0 14px;font-size:13px}
+/* memory */
+.mem{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mem label{display:block;padding:18px 22px 0;font-size:13px;color:var(--mut)}
+.mem input{width:calc(100% - 44px);margin:8px 22px 18px;min-height:48px;font:16px Inter;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.mrow canvas{width:44px;aspect-ratio:9/16;border-radius:6px;display:block}
+.mrow small{color:var(--mut);font-size:13.5px;display:block}
+.mrow time{color:var(--mut);font-size:13.5px;white-space:nowrap}
+.mrow.hit{background:var(--soft)}
+.empty{padding:18px 22px;border-top:1px solid var(--line);color:var(--mut)}
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:14px;align-content:start}
+.tier.pro{border-color:var(--ink)}
+.amt{font:300 44px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.amt small{font:15px Inter;color:var(--mut);letter-spacing:0}
+.tier ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:6px}
+@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+.end{text-align:center;border-top:1px solid var(--line)}
+.end .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer .wrap>:first-child{margin-right:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Glance home"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="9" y="3" width="16" height="28" rx="4"/><circle cx="17" cy="17" r="5"/><circle cx="17" cy="17" r="1.6" fill="currentColor"/></svg>Glance</a>
+  <div class="links"><a href="#watch">Watch</a><a href="#datasets">Datasets</a><a href="#memory">Memory</a><a href="#api">Docs</a><a href="#pricing">Pricing</a></div>
+  <a class="btn" href="#pricing">Get an API key</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="htop">
+    <h1>Let any AI agent watch video</h1>
+    <p class="lede">Paste a Reel, a Short or a YouTube link. Your agent sees the frames, hears the words, remembers what it watched, and can turn it into a dataset.</p>
+    <div class="connect">
+      <span>Connect Glance to your agent <b>· https://glance.video/llms.txt</b></span>
+      <button class="btn copy" id="copy1" data-copy="Connect Glance to your agent - https://glance.video/llms.txt">COPY ↗</button>
+    </div>
+    <div class="works">Paste into <i>Claude</i><i>ChatGPT</i><i>Cursor</i><i>Gemini</i><i>any MCP client</i></div>
+  </div>
+  <div class="stage" id="watch">
+    <form class="bar" id="bar"><label class="vh" for="url">Video link</label><span class="plat" id="plat">Reel</span><input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste a Reel, Short or YouTube link"><button class="btn" id="go">Watch</button></form>
+    <div class="tabs" role="tablist" id="tabs">Try</div>
+    <div class="demo">
+      <div class="phone" id="phone"><canvas id="ph" width="360" height="640"></canvas><span class="ts" id="phts">0:00</span><span class="live">Watching</span><span class="pb" id="pb"></span></div>
+      <div class="out" id="out"></div>
+    </div>
+  </div>
+  <p class="note">Sample links and results. Any link you paste plays the closest sample.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>What happens to a link</h2>
+  <p class="lede">About two seconds for a Reel, under a minute for an hour-long video. The result is small enough for any context window, and every answer points to a timestamp.</p>
+  <ol class="pipe">
+    <li><b>Fetch</b><span>Public videos from Instagram, YouTube, TikTok and Vimeo, or a file you upload.</span></li>
+    <li><b>Cut</b><span>Scene changes become keyframes the agent's vision model can see.</span></li>
+    <li><b>Listen</b><span>Speech becomes a timed transcript, in more than 50 languages.</span></li>
+    <li><b>Read</b><span>Captions, overlays and product names on screen become text.</span></li>
+    <li><b>Summarise</b><span>One short page: what happens, who says what, and when.</span></li>
+    <li><b>Remember</b><span>Saved to the agent's memory, ready to search next week.</span></li>
+  </ol>
+</div></section>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Watch, learn, remember</h2>
+  <div class="three">
+    <div class="pil"><svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.2"><g id="fr"><rect x="20" y="20" width="44" height="78" rx="6"/></g><use href="#fr" x="56"/><use href="#fr" x="112"/><path d="M200 59h24m-8-8 8 8-8 8"/><path d="M240 34h44M240 50h36M240 66h44M240 82h28" stroke-linecap="round"/><path d="M20 120h44m12 0h44m12 0h44" stroke-dasharray="2 5"/></svg><h3>Watch</h3><p class="mut">Instagram Reels, YouTube Shorts and full videos, TikToks, Vimeo, or a file you upload. The agent gets keyframes, a timed transcript, on-screen text and a summary.</p></div>
+    <div class="pil"><svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.2"><g id="cl"><rect width="22" height="38" rx="4"/></g><use href="#cl" x="40" y="14"/><use href="#cl" x="70" y="14"/><use href="#cl" x="100" y="14"/><use href="#cl" x="130" y="14"/><use href="#cl" x="160" y="14"/><use href="#cl" x="40" y="62"/><use href="#cl" x="70" y="62"/><use href="#cl" x="100" y="62"/><use href="#cl" x="130" y="62"/><use href="#cl" x="160" y="62"/><path d="M200 58h30m-8-8 8 8-8 8"/><rect x="242" y="30" width="40" height="56" rx="6"/><path d="M250 46h24M250 58h24M250 70h14" stroke-linecap="round"/><path d="M40 122h142" stroke-dasharray="2 5"/></svg><h3>Datasets</h3><p class="mut">Ready-made, licensed video datasets with labels, or describe one and let your agent collect, clip and label it from links and uploads.</p></div>
+    <div class="pil"><svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 112h260"/><g id="mm"><rect y="-46" width="20" height="36" rx="4"/><circle cx="10" cy="0" r="3" fill="currentColor"/></g><use href="#mm" x="34" y="112"/><use href="#mm" x="92" y="112"/><use href="#mm" x="132" y="112"/><use href="#mm" x="210" y="112"/><circle cx="102" cy="48" r="30" stroke-dasharray="3 4"/><path d="M124 70l20 20" stroke-linecap="round"/></svg><h3>Memory</h3><p class="mut">Everything an agent watches goes into a memory it can search later: "the pasta Reel from Tuesday", "every clip where the logo appears".</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="datasets"><div class="wrap split">
+  <div>
+    <h2>Video datasets, ready or made to order</h2>
+    <p class="lede">Pick a curated set, or tell your agent what you need. Glance finds matching clips, cuts them to the moment, labels each one and gives you a versioned dataset to train or evaluate on.</p>
+    <div class="codehead"><span class="lab" style="margin:0">Ask your agent</span></div>
+    <pre class="code"><code>glance.dataset.build(
+  describe="close-ups of hands kneading dough",
+  sources=["my-uploads", "licensed"],
+  clips=2000, length="3-8s",
+  labels=["action", "hand-count", "surface"]
+)</code></pre>
+  </div>
+  <div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Dataset</th><th class="n">Clips</th><th class="n">Hours</th><th>Labels</th></tr></thead>
+      <tbody id="ds"></tbody>
+    </table></div>
+    <p class="note">Sample catalogue. Datasets use licensed or contributed footage only.</p>
+  </div>
+</div></section>
+
+<section class="band" id="memory" style="background:var(--soft)"><div class="wrap split">
+  <div>
+    <h2>An agent that remembers what it watched</h2>
+    <p class="lede">Each video becomes a memory: when it was watched, what happened in it, who said what. Agents search it in plain words, across sessions and across tools.</p>
+    <p class="lede">Memory is private to your workspace. Delete one video or all of them at any time.</p>
+  </div>
+  <div class="mem">
+    <label for="mq">Search this agent's video memory</label>
+    <input id="mq" type="search" value="pancake" autocomplete="off">
+    <div id="ml"></div>
+  </div>
+</div></section>
+
+<section class="band" id="api"><div class="wrap split">
+  <div>
+    <h2>Five tools, any agent</h2>
+    <p class="lede">Glance runs as an MCP server, a ChatGPT app and a plain REST API. Add it once and every agent you use can watch.</p>
+    <table style="margin-top:28px"><tbody id="tools"></tbody></table>
+  </div>
+  <div>
+    <div class="codehead"><span class="lab" style="margin:0">MCP config</span><button class="btn ghost" id="copy2">Copy</button></div>
+    <pre class="code" id="cfg"><code>{
+  "mcpServers": {
+    "glance": {
+      "url": "https://mcp.glance.video",
+      "headers": { "Authorization": "Bearer gl_live_…" }
+    }
+  }
+}</code></pre>
+    <div class="codehead"><span class="lab" style="margin:0">REST</span></div>
+    <pre class="code"><code>curl https://api.glance.video/v1/watch \
+  -H "Authorization: Bearer gl_live_…" \
+  -d url=https://youtube.com/shorts/xK2…</code></pre>
+    <p class="note">Glance only opens public videos and files you upload, and follows each platform's terms.</p>
+  </div>
+</div></section>
+
+<section class="band" id="pricing" style="background:var(--soft)"><div class="wrap">
+  <h2>Pay for minutes watched</h2>
+  <div class="price" id="tiers"></div>
+  <p class="note">Sample pricing.</p>
+</div></section>
+
+<section class="band end"><div class="wrap">
+  <h2>Give your agent eyes</h2>
+  <p class="lede" style="margin-inline:auto">Copy one line into your agent and send it a link.</p>
+  <div class="btns"><button class="btn" id="copy3" data-copy="Connect Glance to your agent - https://glance.video/llms.txt">Copy the connect line</button><a class="btn ghost" href="#api">Read the docs</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>Glance · video for AI agents</span><a href="#watch">Watch</a><a href="#datasets">Datasets</a><a href="#memory">Memory</a><a href="#pricing">Pricing</a><span>hello@glance.video</span></div></footer>
+
+<script>
+{
+const R=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
+const lin=(c,y0,y1,a,b)=>{const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+const ridge=(c,w,h,base,amp,col,r)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,h);let x=0;c.lineTo(0,base);while(x<w){x+=w*(.12+r()*.2);c.lineTo(x,base-amp*(.3+r()*.9))}c.lineTo(w,h);c.fill()};
+const K={
+ mountain(c,w,h,r){c.fillStyle=lin(c,0,h,'#7fb4e3','#e9f1f7');c.fillRect(0,0,w,h);ridge(c,w,h,h*.55,h*.25,'#f4f6f8',r);ridge(c,w,h,h*.65,h*.18,'#8a99a8',r);ridge(c,w,h,h*.8,h*.12,'#3e4a56',r)},
+ sea(c,w,h,r){c.fillStyle=lin(c,0,h,'#0b5f8a','#43c0de');c.fillRect(0,0,w,h);c.strokeStyle='rgba(255,255,255,.35)';for(let i=0;i<9;i++){c.beginPath();const y=r()*h;c.moveTo(0,y);c.bezierCurveTo(w*.3,y-8,w*.6,y+8,w,y);c.stroke()}c.fillStyle='#2f5f3a';c.beginPath();c.ellipse(w*(.3+r()*.4),h*(.4+r()*.3),w*.18,w*.11,r(),0,7);c.fill()},
+ forest(c,w,h,r){c.fillStyle=lin(c,0,h,'#d7ecbf','#9bcf7a');c.fillRect(0,0,w,h);for(let l=0;l<3;l++){c.fillStyle=['#5f9a48','#3c7234','#21492a'][l];for(let i=0;i<7;i++){const x=r()*w,y=h*(.45+l*.17),s=w*(.12+r()*.1);c.beginPath();c.moveTo(x,y-s*2.2);c.lineTo(x+s,y+s);c.lineTo(x-s,y+s);c.fill()}}},
+ city(c,w,h,r){c.fillStyle=lin(c,0,h,'#0b1026','#3a2c62');c.fillRect(0,0,w,h);let x=0;while(x<w){const bw=w*(.14+r()*.18),bh=h*(.3+r()*.45);c.fillStyle='#10142b';c.fillRect(x,h-bh,bw-2,bh);c.fillStyle='#ffd37a';for(let y=h-bh+6;y<h-6;y+=9)for(let xx=x+4;xx<x+bw-6;xx+=7)if(r()>.55)c.fillRect(xx,y,3,4);x+=bw}},
+ aurora(c,w,h,r){c.fillStyle='#050a14';c.fillRect(0,0,w,h);c.lineWidth=w*.22;c.globalAlpha=.5;['#3dffb0','#4fa3ff','#ff6ad5'].forEach((col,i)=>{c.strokeStyle=col;c.beginPath();c.moveTo(-10,h*(.25+i*.12));c.bezierCurveTo(w*.3,h*(.1+r()*.4),w*.7,h*(.2+r()*.4),w+10,h*(.3+i*.1));c.stroke()});c.globalAlpha=1;c.fillStyle='#0d1420';ridge(c,w,h,h*.85,h*.08,'#0d1420',r)},
+ food(c,w,h,r){c.fillStyle='#e8c597';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.beginPath();c.arc(w/2,h*.48,w*.42,0,7);c.fill();for(let i=0;i<3;i++){c.fillStyle=['#c98a3d','#d99a4c','#e3ad62'][i];c.beginPath();c.ellipse(w/2,h*.48-i*5,w*.28,w*.25,0,0,7);c.fill()}c.fillStyle='#b3122e';for(let i=0;i<7;i++){c.beginPath();c.arc(w/2+(r()-.5)*w*.36,h*.45+(r()-.5)*w*.3,w*.035,0,7);c.fill()}},
+ skate(c,w,h,r){c.fillStyle=lin(c,0,h,'#8ccdf5','#d9efff');c.fillRect(0,0,w,h);c.fillStyle='#a9a9a3';c.fillRect(0,h*.78,w,h);const x=w*(.35+r()*.3),y=h*(.45+r()*.15);c.strokeStyle='#1d1d1f';c.lineWidth=w*.05;c.lineCap='round';c.beginPath();c.moveTo(x,y-h*.14);c.lineTo(x,y);c.lineTo(x-w*.1,y+h*.12);c.moveTo(x,y);c.lineTo(x+w*.1,y+h*.1);c.moveTo(x-w*.14,y-h*.08);c.lineTo(x+w*.14,y-h*.11);c.stroke();c.beginPath();c.arc(x,y-h*.18,w*.05,0,7);c.fillStyle='#1d1d1f';c.fill();c.strokeStyle='#e2532d';c.lineWidth=w*.04;c.beginPath();c.moveTo(x-w*.16,y+h*.17);c.lineTo(x+w*.16,y+h*.13);c.stroke()},
+ desert(c,w,h,r){c.fillStyle=lin(c,0,h,'#f6b26b','#fde3b8');c.fillRect(0,0,w,h);c.fillStyle='#fff4d6';c.beginPath();c.arc(w*.7,h*.25,w*.1,0,7);c.fill();ridge(c,w,h,h*.62,h*.06,'#e39a52',r);ridge(c,w,h,h*.78,h*.07,'#c9773a',r)},
+ council(c,w,h,r){c.fillStyle='#e7dccb';c.fillRect(0,0,w,h);c.fillStyle='#cdbfa8';c.fillRect(0,0,w,h*.18);c.fillStyle='#6d4c33';c.fillRect(0,h*.62,w,h*.1);for(let i=0;i<4;i++){const x=w*(.15+i*.24);c.fillStyle=['#2d3a4f','#5a3f62','#33533f','#4d4d4d'][i];c.fillRect(x-w*.08,h*.48,w*.16,h*.14);c.fillStyle='#c79e7f';c.beginPath();c.arc(x,h*.43,w*.06,0,7);c.fill()}},
+ dance(c,w,h,r){c.fillStyle=lin(c,0,h,'#ff7a59','#7a3cff');c.fillRect(0,0,w,h);c.fillStyle='rgba(0,0,0,.75)';const x=w/2;c.beginPath();c.arc(x,h*.3,w*.07,0,7);c.fill();c.strokeStyle='rgba(0,0,0,.75)';c.lineWidth=w*.07;c.lineCap='round';c.beginPath();c.moveTo(x,h*.36);c.lineTo(x,h*.56);c.lineTo(x-w*.12,h*.75);c.moveTo(x,h*.56);c.lineTo(x+w*.15,h*.72);c.moveTo(x-w*.2,h*.33);c.lineTo(x,h*.42);c.lineTo(x+w*.2,h*.28);c.stroke()}
+};
+const kinds=Object.keys(K);
+const thumb=(kind,seed,w=90,h=160,ui=true)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d'),r=R(seed);K[kind](c,w,h,r);if(ui){c.fillStyle=lin(c,h*.7,h,'rgba(0,0,0,0)','rgba(0,0,0,.45)');c.fillRect(0,h*.7,w,h*.3);c.fillStyle='rgba(255,255,255,.9)';c.fillRect(w*.08,h*.86,w*(.35+r()*.3),h*.022);c.fillRect(w*.08,h*.91,w*(.2+r()*.3),h*.022);for(let i=0;i<3;i++){c.beginPath();c.arc(w*.88,h*(.6+i*.08),w*.04,0,7);c.fill()}}return cv};
+const paint=(cv,kind,seed,ui)=>{const t=thumb(kind,seed,cv.width,cv.height,ui);cv.getContext('2d').drawImage(t,0,0)};
+
+/* copy */
+const flash=(b,txt)=>{const o=b.textContent;b.textContent=txt;setTimeout(()=>b.textContent=o,1400)};
+const doCopy=async(b,text)=>{try{await navigator.clipboard.writeText(text);flash(b,'COPIED')}catch(e){flash(b,'Select and copy')}};
+['copy1','copy3'].forEach(id=>{const b=document.getElementById(id);b.addEventListener('click',()=>doCopy(b,b.dataset.copy))});
+const c2=document.getElementById('copy2');c2.addEventListener('click',()=>doCopy(c2,document.getElementById('cfg').textContent));
+
+/* demo */
+const V=[
+ {tab:'Instagram Reel',url:'instagram.com/reel/C9pK2…',kind:'food',len:'0:32',
+  sum:'A 32-second recipe Reel. A cook mixes banana, eggs and oats, fries three small pancakes and tops them with raspberries. Ends with a prompt to save the recipe.',
+  ts:['0:00','0:05','0:11','0:17','0:24','0:30'],
+  tr:[['0:01','Three ingredients, that\'s it.'],['0:06','One ripe banana, two eggs, half a cup of oats.'],['0:14','Medium heat, two minutes a side.'],['0:27','Save this for Sunday.']],
+  ost:['3-ingredient pancakes','No flour','Save for later'],
+  q:'How long does each side cook?',a:'Two minutes a side on medium heat (0:14).'},
+ {tab:'YouTube Short',url:'youtube.com/shorts/xK2…',kind:'skate',len:'0:21',
+  sum:'A 21-second Short of a skater landing a kickflip, first at full speed, then twice in slow motion with arrows over the back foot.',
+  ts:['0:00','0:03','0:06','0:10','0:14','0:19'],
+  tr:[['0:02','Watch the back foot.'],['0:08','Slow it down. The flick comes off the heel side.'],['0:16','Land with both feet over the bolts.']],
+  ost:['Kickflip in 20s','Back foot','Over the bolts'],
+  q:'What is the tip in this video?',a:'Flick off the heel side of the front foot and land over the bolts (0:08, 0:16).'},
+ {tab:'YouTube video',url:'youtube.com/watch?v=Lq81…',kind:'council',len:'41:08',
+  sum:'A 41-minute city council session on protected bike lanes for Elm Street. Public comment runs 12 minutes; the motion passes 5 to 2.',
+  ts:['0:00','6:40','12:15','24:02','35:30','40:12'],
+  tr:[['0:45','Item 4, the Elm Street bike lane proposal.'],['12:20','Public comment is now closed.'],['35:40','The motion carries, five to two.']],
+  ost:['Agenda item 4','Elm St. protected lanes','Vote: 5–2'],
+  q:'How did the vote go?',a:'It passed 5 to 2 at 35:40, after 12 minutes of public comment.'}
+];
+const tabs=document.getElementById('tabs'),out=document.getElementById('out'),ph=document.getElementById('ph'),phts=document.getElementById('phts'),pb=document.getElementById('pb'),phone=document.getElementById('phone'),urlIn=document.getElementById('url'),plat=document.getElementById('plat');
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const PL=['Reel','Short','YouTube'];
+tabs.innerHTML='Try '+V.map((v,i)=>`<button type="button" class="tab" role="tab" id="tab${i}" aria-selected="false">${esc(v.tab)}</button>`).join('');
+let run=0,cur=0,timer=0,inView=true,frame=0;
+const sec=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
+const setFrame=(v,i,k)=>{frame=k;paint(ph,v.kind,i*100+k*13+5,true);phts.textContent=v.ts[k]+' / '+v.len;pb.style.width=(sec(v.ts[k])/sec(v.len)*100)+'%';out.querySelectorAll('.kf').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))};
+function build(v,i,shown){
+  out.innerHTML=`<div><code class="call">glance.watch("https://${esc(v.url)}")</code><span class="st" id="st"><i></i>Watching</span></div>
+  <div class="s"><div class="lab">Keyframes</div><div class="strip">${v.ts.map((t,k)=>`<button type="button" class="kf s" aria-pressed="false" data-k="${k}"><canvas width="90" height="160"></canvas>${esc(t)}</button>`).join('')}</div></div>
+  <div class="s"><div class="lab">Transcript</div><ul class="tr">${v.tr.map(([t,s])=>`<li class="s"><time>${esc(t)}</time><span>${esc(s)}</span></li>`).join('')}</ul></div>
+  <div class="s"><div class="lab">On-screen text</div><div class="chips">${v.ost.map(s=>`<span class="s">${esc(s)}</span>`).join('')}</div></div>
+  <div class="s"><div class="lab">Summary · ${esc(v.len)}</div><p>${esc(v.sum)}</p></div>
+  <div class="qa s"><div class="lab">glance.ask</div><p><b>${esc(v.q)}</b></p><p class="mut">${esc(v.a)}</p></div>`;
+  out.querySelectorAll('.kf canvas').forEach((cv,k)=>paint(cv,v.kind,i*100+k*13+5,false));
+  out.querySelectorAll('.kf').forEach(b=>b.addEventListener('click',()=>{clearInterval(timer);phone.classList.remove('on');setFrame(v,i,+b.dataset.k)}));
+  if(shown)out.querySelectorAll('.s').forEach(e=>e.classList.add('on'));
+}
+const finish=(v)=>{const st=document.getElementById('st');if(st){st.className='st done';st.innerHTML='<i></i>Watched in '+(v.len.length>4?'38':'2.1')+' s'}};
+async function play(i,typed){
+  const id=++run,v=V[i];cur=i;clearInterval(timer);
+  [...tabs.querySelectorAll('.tab')].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  plat.textContent=PL[i];
+  if(still){urlIn.value=typed||'https://'+v.url;build(v,i,true);setFrame(v,i,0);finish(v);return}
+  if(!typed){urlIn.value='';for(const ch of 'https://'+v.url){if(id!==run)return;urlIn.value+=ch;await wait(28)}}
+  build(v,i,false);setFrame(v,i,0);phone.classList.add('on');
+  timer=setInterval(()=>setFrame(v,i,(frame+1)%v.ts.length),700);
+  for(const e of out.querySelectorAll('.s')){if(id!==run)return;await wait(e.classList.contains('kf')||e.tagName==='SPAN'?140:300);e.classList.add('on')}
+  if(id!==run)return;finish(v);await wait(1600);clearInterval(timer);phone.classList.remove('on');setFrame(v,i,0);
+  await wait(5000);
+  while(id===run&&!inView)await wait(800);
+  if(id===run&&!typed)play((i+1)%V.length);
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)play(+b.id.slice(3))});
+document.getElementById('bar').addEventListener('submit',e=>{e.preventDefault();const u=urlIn.value.trim().toLowerCase();if(!u)return;const i=u.includes('instagram')||u.includes('tiktok')?0:u.includes('shorts')?1:u.includes('youtu')?2:0;play(i,urlIn.value.trim())});
+urlIn.addEventListener('input',()=>{run++;clearInterval(timer);phone.classList.remove('on')});
+const vio=new IntersectionObserver(e=>{inView=e[0].isIntersecting});vio.observe(document.getElementById('watch'));
+play(0);
+
+/* datasets */
+const DS=[['Hands in the kitchen','Cutting, kneading, pouring, plating','action, tool, ingredient',12400,96],['Street motion','Pedestrians, bikes and cars at crossings','box, track, class',8900,210],['Sports technique','Short clips of tricks, swings and kicks','sport, move, outcome',21300,64],['Talking heads','People speaking to camera, many languages','transcript, language, emotion',40100,520],['Products on screen','Items shown in creator videos','brand, category, timestamp',15700,48]];
+document.getElementById('ds').innerHTML=DS.map(d=>`<tr><td>${esc(d[0])}<small>${esc(d[1])}</small></td><td class="n">${d[3].toLocaleString()}</td><td class="n">${d[4]}</td><td>${esc(d[2])}</td></tr>`).join('');
+
+/* memory */
+const M=[['3-ingredient pancakes','Instagram Reel · recipe, banana, oats','Tue 2 Dec','food',5],['Kickflip in slow motion','YouTube Short · skateboarding tip','Mon 1 Dec','skate',105],['Elm Street bike lane vote','YouTube · council meeting, passed 5–2','Fri 28 Nov','council',205],['Desert drive at golden hour','TikTok · travel, Morocco','Thu 27 Nov','desert',41],['Northern lights timelapse','YouTube Short · Tromsø, aurora','Wed 26 Nov','aurora',52],['Banana oat pancake, no eggs','Instagram Reel · vegan recipe','Mon 24 Nov','food',63],['Rooftop city at night','Instagram Reel · timelapse','Sat 22 Nov','city',74]];
+const ml=document.getElementById('ml'),mq=document.getElementById('mq');
+function mem(){
+  const q=mq.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+  const rows=M.filter(m=>!words.length||words.every(w=>(m[0]+' '+m[1]).toLowerCase().includes(w)));
+  ml.innerHTML=rows.length?rows.map((m,i)=>`<div class="mrow${words.length?' hit':''}"><canvas width="44" height="78" data-i="${M.indexOf(m)}"></canvas><div>${esc(m[0])}<small>${esc(m[1])}</small></div><time>${esc(m[2])}</time></div>`).join(''):`<div class="empty">Nothing in memory matches "${esc(mq.value)}".</div>`;
+  ml.querySelectorAll('canvas').forEach(cv=>{const m=M[+cv.dataset.i];paint(cv,m[3],m[4],false)});
+}
+mq.addEventListener('input',mem);mem();
+
+/* tools */
+const T=[['watch(url)','Summary, keyframes, transcript, on-screen text'],['ask(url, question)','An answer with timestamps'],['frames(url, from, to)','Every frame in a time range'],['remember / recall(query)','Save to and search video memory'],['dataset.build(describe)','Collect, clip and label a dataset']];
+document.getElementById('tools').innerHTML=T.map(t=>`<tr><td><code>${esc(t[0])}</code></td><td class="mut">${esc(t[1])}</td></tr>`).join('');
+
+/* pricing */
+const P=[['Free','$0','For trying it in your agent',['60 minutes watched a month','7-day memory','Public sample datasets'],'Start free',''],['Pro','$29','For people who send their agent videos every day',['1,000 minutes a month','Unlimited memory','Build datasets up to 5,000 clips','$0.02 a minute after that'],'Get Pro','pro'],['Scale','Custom','For teams and products built on video',['Volume pricing','Private datasets and licensing','Memory per user, with SSO','Support with a response time agreement'],'Talk to us','']];
+document.getElementById('tiers').innerHTML=P.map(p=>`<div class="tier ${p[5]}"><h3>${p[0]}</h3><div class="amt">${p[1]}${p[1].startsWith('$')?' <small>/ month</small>':''}</div><p class="mut">${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[5]?'':' ghost'}" href="#top">${p[4]}</a></div>`).join('');
+}
+</script>
+</body>
+</html>
