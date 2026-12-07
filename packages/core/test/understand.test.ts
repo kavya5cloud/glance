@@ -9,6 +9,7 @@ import { loadWatch } from '../src/store.js'
 import { digest } from '../src/understand.js'
 import { watch } from '../src/watch.js'
 import { speechReel } from './fixtures.js'
+import { similarity } from '../src/ocr.js'
 
 // Runs the real local models (downloads ~90 MB on the first run). Skips without espeak-ng.
 const reel = speechReel()
@@ -24,9 +25,9 @@ test('hears speech, reads captions, and answers from the right moments', { skip:
   assert.equal(w.audio.speech, true)
 
   const screen = w.on_screen_text.map(t => t.text.toLowerCase())
-  // OCR spelling varies a little with fonts ("tbsp" can read as "thsp"); the words must be there.
-  assert.ok(screen.some(t => /oat fl/.test(t)), `read: ${screen}`)
-  assert.ok(screen.some(t => t.includes('pancakes')), `read: ${screen}`)
+  // OCR spelling varies a little with fonts ("tbsp" can read as "thsp"): each caption must be read nearly exactly.
+  for (const want of ['3-ingredient pancakes', '4 tbsp oat flour'])
+    assert.ok(screen.some(t => similarity(t, want) >= 0.85), `"${want}" not read; read: ${screen}`)
   assert.ok(w.on_screen_text.every(t => t.kind === 'caption'))
   assert.match(w.summary ?? '', /banana/i)
   assert.match(digest(w), /Transcript \(en, from speech recognition\)/)

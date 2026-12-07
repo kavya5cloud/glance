@@ -99,3 +99,10 @@ test('joins caption pieces that sit on the same line', () => {
   joinSameLine(lines)
   assert.deepEqual(lines.map(l => l.text), ['4 thsp oat flour pancakes', 'Second line'])
 })
+
+test('overlapping readings merge into the fuller one instead of being glued together', () => {
+  const L = (text: string, x0: number, x1: number, conf = 90): Line => ({ text, conf, box: { x0, x1, y0: 900, y1: 960 } })
+  const lines = [L('3-ing', 100, 260, 80), L('3-ingredient pancakes', 100, 620, 88), L('redient pancakes', 250, 620, 85)]
+  joinSameLine(lines)
+  assert.deepEqual(lines.map(l => l.text), ['3-ingredient pancakes'])
+})

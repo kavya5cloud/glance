@@ -41,18 +41,21 @@ export async function readText(frames: Keyframe[], language?: string | null): Pr
     await worker.setParameters({ tessedit_pageseg_mode: PSM.SPARSE_TEXT, debug_file: '/dev/null' } as any)
     const out: OnScreenText[] = []
     const seen = new Map<string, OnScreenText>()
+    const conf = new Map<OnScreenText, number>()
     for (const f of frames) {
       // Two passes: the frame as-is, and grayscale with more contrast. Keep the more confident reading of each line.
       const lines: Line[] = []
-      const extra = await contrast(f.image_path)
-      for (const img of [f.image_path, extra]) {
+      // Three readings: as-is; grayscale with more contrast; and only the bright pixels as black on white,
+      // which is how white captions (the norm on Reels and TikTok) read best.
+      const extras = [await prep(f.image_path, 'contrast', 'format=gray,eq=contrast=1.6'), await prep(f.image_path, 'white', "format=gray,lutyuv=y='if(gt(val,190),0,255)'")]
+      for (const img of [f.image_path, ...extras]) {
         if (!img) continue
-        const { data } = await worker.recognize(img, {}, { blocks: true }).finally(() => { if (img === extra) rmSync(img, { force: true }) })
+        const { data } = await worker.recognize(img, {}, { blocks: true }).finally(() => { if (img !== f.image_path) rmSync(img, { force: true }) })
         for (const b of data.blocks ?? []) for (const p of b.paragraphs) for (const l of p.lines) {
           const text = l.text.replace(/\s+/g, ' ').trim()
           if (l.confidence < 55 || !text) continue
           const same = lines.find(x => overlap(x.box, l.bbox) > 0.5)
-          if (same) { if (l.confidence > same.conf) Object.assign(same, { text, conf: l.confidence }) }
+          if (same) mergeReadings(same, { text, conf: l.confidence, box: l.bbox })
           else lines.push({ text, conf: l.confidence, box: l.bbox })
         }
       }
@@ -65,9 +68,16 @@ export async function readText(frames: Keyframe[], language?: string | null): Pr
         const key = keys[k]
         if (!key || seen.has(key)) continue
         if (keys.some((o, j) => j !== k && o.length > key.length && o.includes(key))) continue
-        if ([...seen.keys()].some(o => o.length > key.length && o.includes(key))) continue
+        // The same text read slightly differently in another frame ("oat flou" / "oat flour"): keep one, the fuller reading.
+        const twin = [...seen.entries()].find(([o]) => (o.length > key.length && o.includes(key)) || similarity(o, key) >= 0.8)
+        if (twin) {
+          const [o, item] = twin
+          if (key.length > o.length && conf.get(item)! <= l.conf + 10) { item.text = l.text; seen.delete(o); seen.set(key, item); conf.set(item, l.conf) }
+          continue
+        }
         const item: OnScreenText = { t: f.t, text: l.text, kind: kindOf(l, f, lines.length) }
         seen.set(key, item)
+        conf.set(item, l.conf)
         out.push(item)
       }
     }
@@ -75,6 +85,13 @@ export async function readText(frames: Keyframe[], language?: string | null): Pr
   } finally {
     await worker.terminate()
   }
+}
+
+/** Two readings of the same place: keep the fuller text unless it is much less confident, and cover both boxes. */
+export function mergeReadings(into: Line, other: Line) {
+  const better = other.text.length > into.text.length * 1.2 ? other.conf > into.conf - 15 : other.conf > into.conf && other.text.length >= into.text.length * 0.8
+  if (better) { into.text = other.text; into.conf = other.conf }
+  into.box = { x0: Math.min(into.box.x0, other.box.x0), y0: Math.min(into.box.y0, other.box.y0), x1: Math.max(into.box.x1, other.box.x1), y1: Math.max(into.box.y1, other.box.y1) }
 }
 
 /** Sparse-text mode can split one caption into pieces side by side; join pieces on the same text line. */
@@ -86,7 +103,8 @@ export function joinSameLine(lines: Line[]) {
       const vOverlap = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0)
       const [l, r] = a.x0 <= b.x0 ? [lines[i], lines[j]] : [lines[j], lines[i]]
       const gap = r.box.x0 - l.box.x1
-      if (vOverlap > 0.6 * h && gap > -h && gap < 1.5 * h) {
+      if (vOverlap > 0.6 * h && gap < 1.5 * h) {
+        if (gap < -0.3 * h) { mergeReadings(lines[i], lines[j]); lines.splice(j, 1); j = i; continue } // overlapping readings, not neighbours
         lines[i] = { text: `${l.text}${gap < 0.3 * h ? '' : ' '}${r.text}`, conf: Math.min(l.conf, r.conf), box: { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } }
         lines.splice(j, 1)
         j = i
@@ -101,8 +119,21 @@ const overlap = (a: Line['box'], b: Line['box']) => {
   return (w * h) / Math.min(area(a), area(b))
 }
 
-async function contrast(path: string): Promise<string | null> {
-  const out = path.replace(/\.jpg$/, '.ocr.png')
-  const r = await run(bin.ffmpeg, ['-v', 'error', '-y', '-i', path, '-vf', 'format=gray,eq=contrast=1.6', out], { timeoutMs: 60_000 })
+async function prep(path: string, name: string, filter: string): Promise<string | null> {
+  const out = path.replace(/\.jpg$/, `.${name}.png`)
+  const r = await run(bin.ffmpeg, ['-v', 'error', '-y', '-i', path, '-vf', filter, out], { timeoutMs: 60_000 })
   return r.code === 0 ? out : null
+}
+
+/** How alike two strings are, 0–1 (1 minus edit distance over length). */
+export function similarity(a: string, b: string): number {
+  if (a === b) return 1
+  if (!a.length || !b.length) return 0
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    prev = cur
+  }
+  return 1 - prev[b.length] / Math.max(a.length, b.length)
 }

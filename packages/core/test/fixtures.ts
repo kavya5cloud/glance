@@ -44,7 +44,7 @@ export function speechReel(): string | null {
   try {
     execFileSync('espeak-ng', ['-s', '150', '-w', wav, 'Mash one ripe banana with a fork. Whisk in two eggs. Fold in four tablespoons of oat flour. Cook small pancakes on medium heat for about ninety seconds per side.'])
   } catch { return null }
-  const font = ['/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'].find(existsSync)
+  const font = [process.env.GLANCE_TEST_FONT ?? '', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'].find(f => f && existsSync(f))
   if (!font) return null
   const cap = (text: string, when: string) => `drawtext=fontfile=${font}:text='${text}':fontsize=60:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=18:x=(w-tw)/2:y=h*0.75:enable='${when}'`
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=720x1280:d=12:r=25', '-i', wav,
