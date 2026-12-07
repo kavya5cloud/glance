@@ -2,7 +2,7 @@ import { motion, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { AsciiField } from './AsciiField'
 import { Decode } from './Decode'
-import { Logo } from './Logo'
+import { Wordmark } from './Logo'
 import { Reveal } from './Reveal'
 
 const vp = { once: true, margin: '0px 0px -15% 0px' }
@@ -74,7 +74,7 @@ function Orbit() {
           )
         })}
       </svg>
-      <div className="relative grid size-11 place-items-center rounded-[10px] border border-line2 bg-panel2 text-white"><Logo size={16} /></div>
+      <div className="relative grid h-11 place-items-center rounded-[10px] border border-line2 bg-panel2 px-3 text-white"><Wordmark className="text-[18px]" /></div>
     </div>
   )
 }

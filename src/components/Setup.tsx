@@ -4,6 +4,7 @@ import { STEPS, type Step } from '../lib/data'
 import { copyText, useMedia } from '../lib/hooks'
 import { Decode } from './Decode'
 import { Reveal } from './Reveal'
+import { docs } from '../lib/links'
 
 const COL = { c: 'text-dim', k: 'text-ice', g: 'text-ok', b: 'text-white font-medium' } as const
 
@@ -65,7 +66,12 @@ export function Setup() {
     window.scrollTo({ top: top + ((n + .45) / 3.2) * (el.offsetHeight - innerHeight), behavior: 'smooth' })
   }
 
-  const head = <div className="text-center"><Decode text="Set Up In Three Steps." className="h2" /></div>
+  const head = (
+    <div className="text-center">
+      <Decode text="Set Up In Three Steps." className="h2" />
+      <a href={docs('', 'quickstart')} className="mt-4 inline-block font-mono text-[13px] uppercase tracking-[.06em] text-mut hover:text-white">Read the full quickstart ›</a>
+    </div>
+  )
   const dots = (onPick: (n: number) => void) => (
     <div role="tablist" className="mt-6 flex justify-center gap-7 font-mono text-[15px]">
       {STEPS.map((s, n) => (

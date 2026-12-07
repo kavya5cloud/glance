@@ -14,6 +14,7 @@
   --color-ok: #3ecf6e;
   --font-sans: Geist, Inter, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Pixelify Sans", "Geist Mono", monospace;
 }
 
 @layer base {
@@ -41,4 +42,29 @@
   .dither { background:
       radial-gradient(circle, rgba(255,255,255,.22) .9px, transparent 1.3px) 0 0 / 4px 4px,
       radial-gradient(120% 80% at 50% 110%, #a9dcff 0%, #5a74ff 32%, #1b2470 60%, #070914 85%); }
+}
+
+/* Docs article typography */
+@layer components {
+  .doc { font-size: 16.5px; line-height: 1.75; color: #d9dce4; }
+  .doc > * + * { margin-top: 1.1em; }
+  .doc h2 { font-size: 28px; letter-spacing: -.02em; color: #fff; margin-top: 2.2em; padding-top: .3em; scroll-margin-top: 100px; }
+  .doc h3 { font-size: 20px; letter-spacing: -.01em; color: #fff; margin-top: 1.8em; scroll-margin-top: 100px; }
+  .doc h2 + *, .doc h3 + * { margin-top: .7em; }
+  .doc a { color: var(--color-ice); text-decoration: underline; text-decoration-color: #a9dcff55; text-underline-offset: 3px; }
+  .doc a:hover { text-decoration-color: var(--color-ice); }
+  .doc ul, .doc ol { padding-left: 1.3em; }
+  .doc ul { list-style: none; }
+  .doc ul > li { position: relative; }
+  .doc ul > li::before { content: ""; position: absolute; left: -1.05em; top: .78em; width: 5px; height: 5px; background: var(--color-blue); }
+  .doc ol { list-style: decimal; }
+  .doc ol > li::marker { color: var(--color-dim); font-family: var(--font-mono); font-size: 14px; }
+  .doc li + li { margin-top: .4em; }
+  .doc :not(pre) > code { font-family: var(--font-mono); font-size: .86em; background: #151720; border: 1px solid var(--color-line); border-radius: 4px; padding: .1em .38em; color: #e6e9ff; overflow-wrap: anywhere; }
+  .doc strong { color: #fff; font-weight: 500; }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .doc th { text-align: left; font: 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-dim); font-weight: 400; padding: 10px 12px; border-bottom: 1px solid var(--color-line); }
+  .doc td { padding: 11px 12px; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .doc tr:last-child td { border-bottom: 0; }
+  .hl-s { color: #a9dcff; } .hl-c { color: #5d6170; } .hl-n { color: #ffb38a; } .hl-k { color: #c3a6ff; } .hl-p { color: #7f9bff; }
 }

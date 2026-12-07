@@ -4,6 +4,7 @@ import { LAYERS } from '../lib/data'
 import { useMedia } from '../lib/hooks'
 import { Decode } from './Decode'
 import { Reveal } from './Reveal'
+import { docs } from '../lib/links'
 
 const FC = ['#e8c597', '#7fb4e3', '#9bcf7a', '#3a2c62', '#ff7a59', '#43c0de', '#f6b26b', '#cdbfa8', '#5f9a48']
 const NP: [number, number][] = [[30, 40], [80, 22], [150, 36], [110, 80], [46, 120], [170, 110], [96, 150], [160, 170], [30, 176]]
@@ -79,6 +80,7 @@ export function Layers() {
     <div className="text-center">
       <Decode text="Three Layers From Every Link." className="h2" />
       <p className="lede mx-auto mt-4">What a video becomes once your agent has watched it.</p>
+      <a href={docs('', 'how-it-works')} className="mt-3 inline-block font-mono text-[13px] uppercase tracking-[.06em] text-mut hover:text-white">How the pipeline works ›</a>
     </div>
   )
 

@@ -4,8 +4,9 @@ import { FAQ, TIERS } from '../lib/data'
 import { AsciiField } from './AsciiField'
 import { CopyCmd } from './CopyCmd'
 import { Decode } from './Decode'
-import { Logo } from './Logo'
+import { Wordmark } from './Logo'
 import { Reveal } from './Reveal'
+import { docs, link } from '../lib/links'
 
 export function Pricing() {
   return (
@@ -20,7 +21,7 @@ export function Pricing() {
                 <div className="whitespace-nowrap text-[46px] leading-none tracking-[-.04em]">{t.amt}{t.amt.startsWith('$') && <small className="ml-1.5 font-mono text-[13px] tracking-normal text-dim">/ MONTH</small>}</div>
                 <p className="text-mut">{t.for}</p>
                 <ul className="grid gap-2 text-[15px] text-mut">{t.items.map(x => <li key={x}><span className="font-mono text-ice">+ </span>{x}</li>)}</ul>
-                <a href="#setup" className={`btn mt-2 ${t.pro ? '' : 'btn-ghost'}`}>{t.cta} <span aria-hidden>›</span></a>
+                <a href={docs('', t.pro ? 'quickstart' : t.name === 'Free' ? 'quickstart' : 'pricing-billing')} className={`btn mt-2 ${t.pro ? '' : 'btn-ghost'}`}>{t.cta} <span aria-hidden>›</span></a>
               </motion.div>
             </Reveal>
           ))}
@@ -80,23 +81,23 @@ export function Cta() {
         <span className="lab">{'{ Let’s talk }'}</span>
         <Decode text="Give Your Agent Eyes." className="mt-5 text-[clamp(42px,6.5vw,88px)]" />
         <Reveal><p className="lede mx-auto mt-5">One command, then send it a link.</p></Reveal>
-        <Reveal delay={.1}><div className="mt-9 flex flex-wrap justify-center gap-3"><a className="btn" href="#setup">Get API key <span aria-hidden>›</span></a><CopyCmd cmd="npx glance-mcp@latest" /></div></Reveal>
+        <Reveal delay={.1}><div className="mt-9 flex flex-wrap justify-center gap-3"><a className="btn" href={docs('', 'quickstart')}>Read the quickstart <span aria-hidden>›</span></a><CopyCmd cmd="npx glance-mcp@latest" /></div></Reveal>
       </div>
     </section>
   )
 }
 
-export function Footer() {
+export function Footer({ root = '' }: { root?: string }) {
   const cols: [string, [string, string][]][] = [
-    ['Product', [['How it works', '#how'], ['Datasets', '#datasets'], ['Memory', '#memory'], ['Pricing', '#pricing']]],
-    ['Use cases', [['Marketing', '#uses'], ['Research', '#uses'], ['Shopping', '#uses'], ['Trust & safety', '#uses']]],
-    ['Developers', [['Install', '#setup'], ['MCP setup', '#setup'], ['FAQ', '#faq']]],
+    ['Product', [['How it works', link(root, '#how')], ['Use cases', link(root, '#uses')], ['Datasets', link(root, '#datasets')], ['Memory', link(root, '#memory')], ['Pricing', link(root, '#pricing')]]],
+    ['Docs', [['Quickstart', docs(root, 'quickstart')], ['Connect Claude Code', docs(root, 'claude-code')], ['Tool reference', docs(root, 'tool-watch')], ['REST API', docs(root, 'rest-api')], ['Changelog', docs(root, 'changelog')]]],
+    ['Company', [['FAQ', docs(root, 'faq')], ['Privacy & security', docs(root, 'privacy-security')], ['Supported sources', docs(root, 'sources')]]],
   ]
   return (
     <footer className="relative overflow-hidden border-t border-line">
       <div className="wrap grid gap-12 px-[max(4vw,16px)] py-16 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)]">
         <div>
-          <div className="flex items-baseline gap-3"><span className="text-4xl tracking-tight">glance</span><span className="font-mono text-sm text-dim">/ɡlɑːns/ noun</span></div>
+          <div className="flex items-baseline gap-3"><Wordmark className="text-4xl" /><span className="font-mono text-sm text-dim">/ɡlɑːns/ noun</span></div>
           <ol className="mt-5 grid gap-2 font-mono text-[13.5px] text-mut">
             <li><span className="mr-3 text-dim">1</span>a brief look that takes in everything.</li>
             <li><span className="mr-3 text-dim">2</span>what your agent does to a video.</li>
@@ -111,8 +112,8 @@ export function Footer() {
       </div>
       <div className="relative h-[clamp(140px,24vw,330px)] select-none" aria-hidden="true">
         <AsciiField mode="glow-bottom" />
-        <div className="absolute inset-x-0 bottom-[-0.18em] flex items-end justify-center gap-[0.06em] px-4 text-[clamp(120px,25vw,360px)] leading-none tracking-[-.06em] text-white mix-blend-screen">
-          <span className="flex items-center gap-[.05em]"><span className="inline-block [&>svg]:h-[.72em] [&>svg]:w-auto"><Logo /></span>glance</span>
+        <div className="absolute inset-x-0 bottom-[-0.12em] flex justify-center px-4 text-[clamp(110px,24vw,340px)] text-white mix-blend-screen">
+          <Wordmark />
         </div>
       </div>
       <div className="wrap flex flex-wrap justify-between gap-3 px-[max(4vw,16px)] py-5 font-mono text-xs uppercase tracking-[.06em] text-dim">
