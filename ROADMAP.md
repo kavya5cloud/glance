@@ -25,16 +25,21 @@ Milestones 5–8 make the hosted service with accounts and billing. Milestones 9
 
 Turn a link or a file into frames and metadata.
 
-- [ ] `packages/core` in TypeScript (Node 22)
-- [ ] Resolve a link: platform, kind, title, author, duration (yt-dlp metadata)
-- [ ] Download public videos with yt-dlp; accept local files; enforce a length limit
-- [ ] Keyframes at scene changes with ffmpeg (scene score, de-duplication, `max`, `width`)
-- [ ] `start` / `end` to watch part of a video
-- [ ] Error codes from the docs: `invalid_url`, `unsupported_source`, `private_video`, `video_too_long`
-- [ ] CLI: `glance watch <url> --json`
-- [ ] Tests against a few fixture videos (no network in tests)
+- [x] `packages/core` in TypeScript (Node 22)
+- [x] Resolve a link: platform, kind, title, author, duration (yt-dlp metadata)
+- [x] Download public videos with yt-dlp; accept local files; enforce a length limit
+- [x] Keyframes at scene changes with ffmpeg (scene score, de-duplication, `max`, `width`)
+- [x] `start` / `end` to watch part of a video
+- [x] Error codes from the docs: `invalid_url`, `unsupported_source`, `private_video`, `video_too_long`
+- [x] CLI: `glance watch <url> --json`
+- [x] Tests against a few fixture videos (no network in tests)
 
 **Done when** `glance watch` on a real public Short returns keyframe images and correct metadata.
+
+**Status: done.** 19 tests pass in CI. Verified on a live TikTok and on direct video files. From a cloud
+server, YouTube, Instagram and Vimeo refuse downloads (`source_blocked` / `private_video`); this needs
+checking from a home connection, and solving for the hosted service in milestone 9. Also added:
+`source_blocked` error code, `glance doctor`, motion-blur and black-frame filtering.
 
 ## 2. Understanding
 

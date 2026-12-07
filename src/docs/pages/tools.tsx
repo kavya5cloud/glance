@@ -81,6 +81,7 @@ Keyframes: 8 attached. Transcript: 14 segments. Memory: mem_7Qd...`} />
       [<C>invalid_url</C>, 'Not a link, or nothing that looks like a video on the page.', 'Ask the user for the direct video link.'],
       [<C>unsupported_source</C>, 'A site Glance cannot read.', <>Ask the user to upload the file; see <DocLink to="sources">sources</DocLink>.</>],
       [<C>private_video</C>, 'The video needs a login, or is private or deleted.', 'Ask for a public link or an upload.'],
+      [<C>source_blocked</C>, 'The site refused to serve the video to Glance.', 'Ask the user for the file, or try again later.'],
       [<C>video_too_long</C>, 'Over the plan limit.', 'Retry with start and end.'],
     ]} />
   </>

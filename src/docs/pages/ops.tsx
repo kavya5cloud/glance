@@ -41,6 +41,7 @@ const ERR: [string, number, string, string][] = [
   ['invalid_request', 400, 'A parameter is missing or has the wrong type.', 'Read error.param and fix the request.'],
   ['unsupported_source', 422, 'Glance cannot read videos from this site.', 'Upload the file instead.'],
   ['private_video', 422, 'The video needs a login, is private, or was removed.', 'Ask for a public link or an upload.'],
+  ['source_blocked', 422, 'The site refused to serve the video to Glance’s network.', 'Try again later, or upload the file.'],
   ['video_too_long', 422, 'The video is longer than your plan allows.', 'Watch part of it with start and end.'],
   ['unauthorized', 401, 'The key is missing, wrong or revoked.', 'Check GLANCE_API_KEY; run glance doctor.'],
   ['insufficient_scope', 403, 'The key lacks the scope this call needs.', 'Create a key with the scope.'],
