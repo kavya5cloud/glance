@@ -7,7 +7,7 @@ import { modelsDir } from './paths.js'
 // Whisper language code → Tesseract language data.
 const TESS: Record<string, string> = { en: 'eng', es: 'spa', fr: 'fra', de: 'deu', it: 'ita', pt: 'por', nl: 'nld', pl: 'pol', tr: 'tur', ru: 'rus', uk: 'ukr', id: 'ind', vi: 'vie', sv: 'swe', da: 'dan', no: 'nor', fi: 'fin', cs: 'ces', ro: 'ron', hu: 'hun', el: 'ell', hi: 'hin', ja: 'jpn', ko: 'kor', zh: 'chi_sim', ar: 'ara', th: 'tha', he: 'heb' }
 
-type Line = { text: string; conf: number; box: { x0: number; y0: number; x1: number; y1: number } }
+export type Line = { text: string; conf: number; box: { x0: number; y0: number; x1: number; y1: number } }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 /** Real words, not OCR noise from textures: at least two letters in a row, mostly letters and digits. */
@@ -50,13 +50,15 @@ export async function readText(frames: Keyframe[], language?: string | null): Pr
         const { data } = await worker.recognize(img, {}, { blocks: true }).finally(() => { if (img === extra) rmSync(img, { force: true }) })
         for (const b of data.blocks ?? []) for (const p of b.paragraphs) for (const l of p.lines) {
           const text = l.text.replace(/\s+/g, ' ').trim()
-          if (l.confidence < 70 || !wordy(text)) continue
+          if (l.confidence < 55 || !text) continue
           const same = lines.find(x => overlap(x.box, l.bbox) > 0.5)
           if (same) { if (l.confidence > same.conf) Object.assign(same, { text, conf: l.confidence }) }
           else lines.push({ text, conf: l.confidence, box: l.bbox })
         }
       }
-      lines.sort((p, q) => p.box.y0 - q.box.y0)
+      lines.sort((p, q) => p.box.y0 - q.box.y0 || p.box.x0 - q.box.x0)
+      joinSameLine(lines)
+      for (let k = lines.length - 1; k >= 0; k--) if (lines[k].conf < 70 && !(lines[k].conf >= 55 && lines[k].text.length >= 8) || !wordy(lines[k].text)) lines.splice(k, 1)
       // A partial reading of a longer line ("redient pa" inside "3-ingredient pancakes") is noise.
       const keys = lines.map(l => norm(l.text))
       for (const [k, l] of lines.entries()) {
@@ -72,6 +74,24 @@ export async function readText(frames: Keyframe[], language?: string | null): Pr
     return out
   } finally {
     await worker.terminate()
+  }
+}
+
+/** Sparse-text mode can split one caption into pieces side by side; join pieces on the same text line. */
+export function joinSameLine(lines: Line[]) {
+  for (let i = 0; i < lines.length; i++) {
+    for (let j = i + 1; j < lines.length; j++) {
+      const a = lines[i].box, b = lines[j].box
+      const h = Math.min(a.y1 - a.y0, b.y1 - b.y0)
+      const vOverlap = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0)
+      const [l, r] = a.x0 <= b.x0 ? [lines[i], lines[j]] : [lines[j], lines[i]]
+      const gap = r.box.x0 - l.box.x1
+      if (vOverlap > 0.6 * h && gap > -h && gap < 1.5 * h) {
+        lines[i] = { text: `${l.text}${gap < 0.3 * h ? '' : ' '}${r.text}`, conf: Math.min(l.conf, r.conf), box: { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } }
+        lines.splice(j, 1)
+        j = i
+      }
+    }
   }
 }
 

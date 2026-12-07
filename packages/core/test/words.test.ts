@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { parseCaptions, pickCaptions } from '../src/captions.js'
 import { groupWords } from '../src/whisper.js'
 import { bm25, timesIn, tokens } from '../src/search.js'
-import { kindOf } from '../src/ocr.js'
+import { joinSameLine, kindOf, type Line } from '../src/ocr.js'
 import { frameTimes } from '../src/frames.js'
 import { extractiveSummary } from '../src/understand.js'
 
@@ -91,4 +91,11 @@ test('extractive summary uses caption, speech and screen text', () => {
   assert.match(s, /Speech opens: “Mash a banana.”/)
   assert.match(s, /“4 tbsp oat flour”/)
   assert.doesNotMatch(s, /@me/)
+})
+
+test('joins caption pieces that sit on the same line', () => {
+  const L = (text: string, x0: number, x1: number, y0 = 950): Line => ({ text, conf: 90, box: { x0, x1, y0, y1: y0 + 60 } })
+  const lines = [L('4 thsp oat f', 120, 520), L('lour', 530, 640), L('pancakes', 700, 900), L('Second line', 120, 500, 1100)]
+  joinSameLine(lines)
+  assert.deepEqual(lines.map(l => l.text), ['4 thsp oat flour pancakes', 'Second line'])
 })
