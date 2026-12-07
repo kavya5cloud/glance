@@ -5,204 +5,263 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glance video agents</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a calm, airy product site in the clean monochrome studio style asked for
-   IDEA a contact sheet of vertical video frames that an agent reads like a page
-   PICTURE a live demo: a link types in, the phone plays, the agent's result streams out beside it
-   COLOUR white ground, near-black ink, warm greys; frames carry all the colour
-   TYPE Inter Tight 300 display + Inter text, JetBrains Mono only for code
-   LAYOUT centred title and connect line over a wide demo stage; then bands: pipeline, pillars, datasets, memory, API, pricing */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0d);--ink:light-dark(#141414,#f1f1ef);--mut:light-dark(#6b6b6b,#a3a3a0);--line:light-dark(#e6e6e3,#26262a);--soft:light-dark(#f6f6f4,#151518);--btn:light-dark(#141414,#f1f1ef);--btnink:light-dark(#ffffff,#0c0c0d);--live:#ff4a2a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE occasion: a dark, quiet, precise developer-tool site, chic rather than loud
+   IDEA video as an agent sees it: frames turned into a field of glowing characters
+   PICTURE hero: a Reel playing as ASCII on the right, a scan line reading it; below, an isometric stack of what a link becomes
+   COLOUR one night palette in both themes: black #050506, panels #0c0d11, hairlines #23252e, ice blue #7f9bff to #a9dcff, green for status
+   TYPE Geist 400 for headlines (title case, full stop), Geist Mono uppercase for nav, labels and buttons
+   LAYOUT left-aligned hero over the field; boxed demo; layers with callouts; bento cards; terminal beside steps; pricing; footer */
+:root{color-scheme:dark;--bg:#050506;--panel:#0c0d11;--panel2:#111319;--line:#23252e;--ink:#f3f4f7;--mut:#9095a3;--dim:#5d6170;--blue:#7f9bff;--ice:#a9dcff;--ok:#3ecf6e}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-size:22px;font-weight:400;letter-spacing:-.01em}
+h1,h2,h3{font-weight:400;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,60px)}
+h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 p{margin:0}
+.mono,code,pre,.btn,.lab,.tag{font-family:"Geist Mono",ui-monospace,monospace}
 .mut{color:var(--mut)}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:60ch;margin-top:16px}
-code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
-pre{overflow-x:auto;margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:10px;background:var(--btn);color:var(--btnink);font:500 15px Inter,sans-serif;border:0;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offset:2px}
+.band{padding:clamp(64px,9vw,128px) max(4vw,16px);position:relative}
+.center{text-align:center}
+.lede{font-size:clamp(16px,1.4vw,18px);color:var(--mut);max-width:58ch;margin-top:18px}
+.center .lede{margin-inline:auto}
+.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:4px;background:#fff;color:#000;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border:1px solid #fff;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(.92)}.btn.ghost:hover{border-color:#3a3d49}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.chev{font-size:15px;line-height:1}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px}
+.tag{display:inline-block;background:#fff;color:#000;font-size:12px;letter-spacing:.12em;padding:2px 10px;border-radius:2px;text-transform:uppercase}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:14px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:28px}
-.logo{display:flex;align-items:center;gap:12px;font:400 24px "Inter Tight",sans-serif;letter-spacing:-.02em;margin-right:auto}
-.links{display:flex;gap:28px;font-size:15.5px}
-.links a:hover{color:var(--mut)}
-@media(max-width:860px){.links{display:none}}
+nav{position:sticky;top:0;z-index:9;padding:14px max(2.5vw,12px) 0}
+.nb{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:10px 10px 10px 20px;background:rgba(14,15,19,.78);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:10px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.02em}
+.links{display:flex;gap:30px;margin:0 auto;font-family:"Geist Mono",monospace;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#c9ccd5}
+.links a:hover{color:#fff}
+.nr{display:flex;gap:10px;margin-left:auto}
+@media(max-width:900px){.links{display:none}}
+@media(max-width:560px){.nr .ghost{display:none}}
 /* hero */
-.hero{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(48px,6vw,88px)}
-.htop{text-align:center;max-width:860px;margin:0 auto}
-.htop h1{font-size:clamp(40px,5.4vw,64px)}
-.htop .lede{margin:14px auto 0}
-.connect{display:flex;align-items:center;gap:16px;margin:24px auto 0;max-width:640px;padding:12px 12px 12px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left}
-@media(max-width:600px){.connect{flex-direction:column;align-items:stretch;padding:14px}.copy{justify-content:center}}
-.connect span{flex:1;font-size:15.5px;overflow-wrap:anywhere}
-.connect span b{font-weight:400;color:var(--mut)}
-.copy{flex:none;letter-spacing:.06em;font-size:13px}
-.works{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;font-size:14px;color:var(--mut)}
-.works i{font-style:normal;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
-/* stage */
-.stage{margin-top:clamp(28px,3.5vw,44px);border:1px solid var(--line);border-radius:22px;background:var(--soft);padding:clamp(14px,2.4vw,28px)}
-.bar{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px}
-.plat{flex:none;font-size:13px;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--mut);white-space:nowrap}
-.bar input{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;outline:0}
-.bar:focus-within{box-shadow:0 0 0 2px var(--live)}
+.hero{position:relative;margin-top:-72px;padding:clamp(150px,18vw,210px) max(4vw,16px) clamp(70px,9vw,120px);min-height:min(100svh,900px);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:11ch}
+.hero .lede{max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cmd{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 8px 0 16px;border:1px solid var(--line);border-radius:4px;background:rgba(12,13,17,.8);font:14.5px "Geist Mono",monospace}
+.cmd button{background:none;border:0;color:var(--mut);cursor:pointer;min-width:36px;min-height:36px;font:12px "Geist Mono";letter-spacing:.06em}
+.cmd button:hover{color:#fff}
+.on-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:34px;font:14px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:#c9ccd5}
+.on-list .lab{margin-right:4px}
+/* demo */
+.stage{padding:clamp(12px,2vw,22px);border-radius:16px;background:rgba(12,13,17,.9);border:1px solid var(--line);margin-top:44px;box-shadow:0 0 0 1px rgba(255,255,255,.02) inset}
+.bar{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px}
+.plat{flex:none;font:12px "Geist Mono";letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:3px;background:var(--panel2);color:var(--mut);white-space:nowrap}
+.bar input{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font:16px "Geist Mono",monospace;outline:0}
+.bar:focus-within{border-color:var(--blue)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--mut)}
-.tab{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px Inter,sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-.demo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
-.phone{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#111;box-shadow:0 0 0 7px #111,0 0 0 8px var(--line);margin:8px}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:16px 4px 0;font:13px "Geist Mono";text-transform:uppercase;letter-spacing:.06em}
+.tab{background:none;border:0;color:var(--dim);cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:36px;padding:0;display:inline-flex;align-items:center;gap:8px}
+.tab::before{content:"";width:6px;height:6px;border-radius:50%;background:transparent}
+.tab[aria-selected=true]{color:#fff}.tab[aria-selected=true]::before{background:#fff}
+.demo{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:18px;align-items:start}
+.phone{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;border:1px solid #2e3140;box-shadow:0 0 0 6px #0a0b0e,0 0 0 7px var(--line),0 30px 80px -30px rgba(127,155,255,.35);margin:8px}
 .phone canvas{width:100%;height:100%;display:block}
-.phone .ts{position:absolute;left:14px;top:14px;color:#fff;font:500 13px Inter;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
-.phone .pb{position:absolute;left:0;bottom:0;height:3px;background:#fff;width:0}
-.phone .live{position:absolute;right:14px;top:14px;color:#fff;font:500 12px Inter;background:var(--live);padding:3px 8px;border-radius:6px;opacity:0;transition:opacity .2s}
+.phone .ts{position:absolute;left:12px;top:12px;color:#fff;font:12px "Geist Mono";background:rgba(0,0,0,.55);padding:3px 7px;border-radius:3px}
+.phone .pb{position:absolute;left:0;bottom:0;height:2px;background:var(--ice);width:0}
+.phone .live{position:absolute;right:12px;top:12px;color:#000;font:500 11px "Geist Mono";letter-spacing:.08em;background:var(--ice);padding:3px 7px;border-radius:3px;opacity:0;transition:opacity .2s}
 .phone.on .live{opacity:1}
-.out{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.out{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
 .out>div{padding:16px 20px;border-top:1px solid var(--line)}
-.out>div:first-child{border-top:0;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}
-.lab{font-size:13px;color:var(--mut);margin-bottom:8px}
-.call{overflow-wrap:anywhere}
-.st{font-size:13px;color:var(--mut);white-space:nowrap}
-.st.done{color:var(--ink)}
-.st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:6px;vertical-align:1px}
-.st.done i{background:#1f9d55}
+.out>div:first-child{border-top:0;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;background:var(--panel2)}
+.out .lab{margin-bottom:10px}
+.call{font-size:13px;overflow-wrap:anywhere;color:#dfe3ff}
+.st{font:12px "Geist Mono";color:var(--mut);white-space:nowrap;letter-spacing:.04em}
+.st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ice);margin-right:7px;vertical-align:1px}
+.st.done{color:#c5f5d4}.st.done i{background:var(--ok)}
 .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.kf{border:0;padding:0;background:none;cursor:pointer;color:var(--mut);font:13px Inter;text-align:left}
-.kf canvas{width:100%;aspect-ratio:9/16;border-radius:8px;display:block;outline:2px solid transparent;outline-offset:2px}
-.kf[aria-pressed=true] canvas{outline-color:var(--ink)}
+.kf{border:0;padding:0;background:none;cursor:pointer;color:var(--dim);font:12px "Geist Mono";text-align:left}
+.kf canvas{width:100%;aspect-ratio:9/16;border-radius:5px;display:block;outline:1px solid var(--line);outline-offset:2px;margin-bottom:4px}
+.kf[aria-pressed=true] canvas{outline:2px solid var(--ice)}
 .tr{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.tr li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px}
-.tr time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px}
+.tr time{color:var(--dim);font:13.5px "Geist Mono";white-space:nowrap;padding-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:4px 10px;border-radius:8px;background:var(--soft);font-size:14px}
+.chips span{padding:3px 10px;border-radius:3px;border:1px solid var(--line);font-size:14px;color:#d8dbe4}
 .qa b{font-weight:500}
-.s{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.s{opacity:0;transform:translateY(5px);transition:opacity .35s,transform .35s}
 .s.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.s{transition:none}}
-@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}.phone{max-width:210px;margin:8px auto}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* pipeline */
-.pipe{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px 20px}
-.pipe li{border-top:1px solid var(--ink);padding-top:16px;position:relative}
-.pipe li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
-.pipe b{display:block;font:400 20px "Inter Tight",sans-serif;letter-spacing:-.01em;margin-bottom:6px}
-.pipe span{color:var(--mut);font-size:15px}
-/* pillars */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
-.pil{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:12px;align-content:start}
-.pil svg{width:100%;height:150px;display:block;margin-bottom:8px}
-@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
-/* datasets */
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.note{font:12px "Geist Mono";color:var(--dim);margin-top:14px;letter-spacing:.02em}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}.phone{max-width:200px;margin:8px auto}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* layers */
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:56px}
+.layers svg{width:100%;height:auto;display:block}
+.lcol{display:grid;gap:clamp(60px,12vw,180px)}
+.call-c{padding:22px 24px;position:relative}
+.call-c .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.call-c .hd span{font:17px "Geist Mono";letter-spacing:.02em}
+.call-c p+p{margin-top:10px;font:13.5px/1.7 "Geist Mono";color:var(--mut)}
+.lcol.l .call-c::after,.lcol.r .call-c::after{content:"";position:absolute;top:50%;width:24px;border-top:1px solid #3a3d49}
+.lcol.l .call-c::after{right:-25px}.lcol.r .call-c::after{left:-25px}
+@media(max-width:980px){.lcol{display:contents}.layers{grid-template-columns:minmax(0,1fr);gap:16px}.layers svg{max-width:520px;margin:0 auto;order:-1}.lcol{gap:16px}.call-c::after{display:none}}
+/* bento */
+.bento-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:56px;position:relative}
+.bc{padding:28px;display:grid;gap:10px;align-content:start;background:linear-gradient(180deg,rgba(20,21,27,.92),rgba(10,11,14,.94))}
+.bc.w3{grid-column:span 3}.bc.w2{grid-column:span 2}
+.bc h3{font-size:clamp(22px,2.2vw,30px)}
+.viz{margin-top:18px;border:1px solid var(--line);border-radius:8px;background:rgba(5,5,6,.7);min-height:200px;position:relative;overflow:hidden}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:14.5px}
+.kv>*{padding:13px 18px;border-top:1px solid var(--line)}
+.kv dt{color:var(--dim)}.kv dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.kv .h{grid-column:1/-1;border-top:0;display:flex;justify-content:space-between;color:var(--ok);font:13px "Geist Mono"}
+.ok{display:inline-block;border:1px solid #1f6b3a;background:#0d2416;color:var(--ok);font:12px "Geist Mono";padding:2px 10px;border-radius:3px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px}
+.pills span{font:12.5px "Geist Mono";padding:5px 12px;border-radius:4px;border:1px solid var(--line);color:#cfd3dc}
+.pills span::before{content:"● ";color:var(--c)}
+.viz svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+@media(max-width:900px){.bento{grid-template-columns:minmax(0,1fr)}.bc.w3,.bc.w2{grid-column:auto}}
+/* datasets & memory */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{font-weight:400;color:var(--mut);text-align:left;font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line)}
-td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font:12px "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono";font-size:14px}
 td small{display:block;color:var(--mut);font-size:13.5px}
-.note{font-size:13px;color:var(--mut);margin-top:14px}
-pre.code{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;line-height:1.65}
-.codehead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px}
-.codehead .btn{min-height:36px;padding:0 14px;font-size:13px}
-/* memory */
-.mem{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.mem label{display:block;padding:18px 22px 0;font-size:13px;color:var(--mut)}
-.mem input{width:calc(100% - 44px);margin:8px 22px 18px;min-height:48px;font:16px Inter;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.mrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
-.mrow canvas{width:44px;aspect-ratio:9/16;border-radius:6px;display:block}
+td.lb{font:13px "Geist Mono";color:var(--mut)}
+pre.code{margin:0;padding:18px 20px;font-size:13.5px;line-height:1.75;overflow-x:auto;color:#dfe3ff}
+.mem label{display:block;padding:18px 20px 0}
+.mem input{display:block;width:calc(100% - 40px);margin:10px 20px 16px;min-height:48px;font:16px "Geist Mono";padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 20px;border-top:1px solid var(--line)}
+.mrow canvas{width:40px;aspect-ratio:9/16;border-radius:4px;display:block}
 .mrow small{color:var(--mut);font-size:13.5px;display:block}
-.mrow time{color:var(--mut);font-size:13.5px;white-space:nowrap}
-.mrow.hit{background:var(--soft)}
-.empty{padding:18px 22px;border-top:1px solid var(--line);color:var(--mut)}
+.mrow time{font:12.5px "Geist Mono";color:var(--dim);white-space:nowrap}
+.empty{padding:18px 20px;border-top:1px solid var(--line);color:var(--mut)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 14px;display:flex;justify-content:space-between;gap:12px;text-align:right}.stack td:first-child{display:block;text-align:left}.stack td::before{content:attr(data-l);font:12px "Geist Mono";color:var(--dim);text-transform:uppercase}.stack td:first-child::before{content:none}}
+/* setup */
+.setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:56px}
+.dither{padding:clamp(18px,4vw,56px);border-radius:10px;background:radial-gradient(circle,rgba(255,255,255,.22) .9px,transparent 1.3px) 0 0/4px 4px,radial-gradient(120% 80% at 50% 110%,#a9dcff 0%,#5a74ff 32%,#1b2470 60%,#070914 85%)}
+.term{background:#0e0f14;border:1px solid #2d3140;border-radius:8px;box-shadow:0 20px 60px -10px rgba(0,0,0,.7);min-height:400px;display:flex;flex-direction:column}
+.term .tb{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font:14px "Geist Mono"}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.term .tb button{margin-left:auto;background:none;border:1px solid var(--line);border-radius:4px;color:var(--mut);font:12px "Geist Mono";padding:6px 10px;cursor:pointer;min-height:32px}
+.term pre{margin:0;padding:18px;font-size:13.5px;line-height:1.85;color:#d6daf0;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.term pre .c{color:var(--dim)}.term pre .k{color:var(--ice)}.term pre .g{color:var(--ok)}
+.steps{display:grid;gap:12px}
+.step{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:22px 24px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--mut)}
+.step b{font:500 14px "Geist Mono";color:var(--dim);grid-row:span 2;padding-top:4px}
+.step span{font-size:22px;color:#cfd3dc;letter-spacing:-.015em}
+.step small{font-size:15px}
+.step[aria-selected=true]{border-image:linear-gradient(120deg,#a9dcff,#5a74ff) 1;background:var(--panel2)}
+.step[aria-selected=true] span,.step[aria-selected=true] b{color:#fff}
+.step:focus-visible{outline:2px solid var(--ice)}
+@media(max-width:900px){.setup{grid-template-columns:minmax(0,1fr)}.steps{order:-1}}
 /* pricing */
-.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
-.tier{border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:14px;align-content:start}
-.tier.pro{border-color:var(--ink)}
-.amt{font:300 44px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.amt small{font:15px Inter;color:var(--mut);letter-spacing:0}
-.tier ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:6px}
-@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
-.end{text-align:center;border-top:1px solid var(--line)}
-.end .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-footer{border-top:1px solid var(--line);padding:36px max(5vw,16px);font-size:14px;color:var(--mut)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.tier{padding:28px;display:grid;gap:16px;align-content:start}
+.tier.pro{border-color:#4a5a9e;box-shadow:0 0 60px -20px rgba(127,155,255,.45)}
+.amt{font-size:46px;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.amt small{font:13px "Geist Mono";color:var(--dim);letter-spacing:0}
+.tier ul{margin:0;padding:0;list-style:none;color:var(--mut);display:grid;gap:8px;font-size:15px}
+.tier li::before{content:"+ ";color:var(--ice);font-family:"Geist Mono"}
+@media(max-width:900px){.price{grid-template-columns:minmax(0,1fr)}}
+.end{border-top:1px solid var(--line);overflow:hidden}
+.end h2{font-size:clamp(40px,6vw,80px)}
+.end .row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:32px max(4vw,16px);font:13px "Geist Mono";color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
 footer .wrap>:first-child{margin-right:auto}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer a:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.s{transition:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="#top" aria-label="Glance home"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="9" y="3" width="16" height="28" rx="4"/><circle cx="17" cy="17" r="5"/><circle cx="17" cy="17" r="1.6" fill="currentColor"/></svg>Glance</a>
-  <div class="links"><a href="#watch">Watch</a><a href="#datasets">Datasets</a><a href="#memory">Memory</a><a href="#api">Docs</a><a href="#pricing">Pricing</a></div>
-  <a class="btn" href="#pricing">Get an API key</a>
+<nav><div class="nb">
+  <a class="logo" href="#top" aria-label="Glance home"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="1" width="20" height="28" rx="4"/><circle cx="13" cy="15" r="5"/><circle cx="13" cy="15" r="1.8" fill="#fff"/></svg>Glance</a>
+  <div class="links"><a href="#how">How it works</a><a href="#datasets">Datasets</a><a href="#memory">Memory</a><a href="#setup">Docs</a><a href="#pricing">Pricing</a></div>
+  <div class="nr"><a class="btn ghost" href="#pricing">Book a demo</a><a class="btn" href="#setup">Get API key <span class="chev">›</span></a></div>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="htop">
-    <h1>Let any AI agent watch video</h1>
-    <p class="lede">Paste a Reel, a Short or a YouTube link. Your agent sees the frames, hears the words, remembers what it watched, and can turn it into a dataset.</p>
-    <div class="connect">
-      <span>Connect Glance to your agent <b>· https://glance.video/llms.txt</b></span>
-      <button class="btn copy" id="copy1" data-copy="Connect Glance to your agent - https://glance.video/llms.txt">COPY ↗</button>
+<header class="hero" id="top">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Let Any Agent Watch Video.</h1>
+    <p class="lede">Glance turns a Reel, a Short or a YouTube link into frames, words and memory your agent can use. One link in, the whole video out.</p>
+    <div class="row">
+      <a class="btn" href="#watch">See it watch <span class="chev">›</span></a>
+      <span class="cmd"><span>npx glance-mcp@latest</span><button id="c1" data-copy="npx glance-mcp@latest" aria-label="Copy install command">COPY</button></span>
     </div>
-    <div class="works">Paste into <i>Claude</i><i>ChatGPT</i><i>Cursor</i><i>Gemini</i><i>any MCP client</i></div>
+    <div class="on-list"><span class="lab">Works with</span><span>Claude</span><span>ChatGPT</span><span>Cursor</span><span>Gemini</span><span>Any MCP</span></div>
   </div>
-  <div class="stage" id="watch">
-    <form class="bar" id="bar"><label class="vh" for="url">Video link</label><span class="plat" id="plat">Reel</span><input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste a Reel, Short or YouTube link"><button class="btn" id="go">Watch</button></form>
-    <div class="tabs" role="tablist" id="tabs">Try</div>
+</header>
+
+<section class="band" id="watch"><div class="wrap">
+  <h2>One Link In. The Whole Video Out.</h2>
+  <p class="lede">Glance cuts at every scene change, transcribes the audio, reads the text on screen and writes a short summary. Every answer points to a second in the video.</p>
+  <div class="stage">
+    <form class="bar" id="bar"><label class="vh" for="url">Video link</label><span class="plat" id="plat">Reel</span><input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste a Reel, Short or YouTube link"><button class="btn" id="go">Watch <span class="chev">›</span></button></form>
+    <div class="tabs" role="tablist" id="tabs"></div>
     <div class="demo">
-      <div class="phone" id="phone"><canvas id="ph" width="360" height="640"></canvas><span class="ts" id="phts">0:00</span><span class="live">Watching</span><span class="pb" id="pb"></span></div>
+      <div class="phone" id="phone"><canvas id="ph" width="360" height="640"></canvas><span class="ts" id="phts">0:00</span><span class="live">WATCHING</span><span class="pb" id="pb"></span></div>
       <div class="out" id="out"></div>
     </div>
   </div>
   <p class="note">Sample links and results. Any link you paste plays the closest sample.</p>
-</div></header>
-
-<section class="band"><div class="wrap">
-  <h2>What happens to a link</h2>
-  <p class="lede">About two seconds for a Reel, under a minute for an hour-long video. The result is small enough for any context window, and every answer points to a timestamp.</p>
-  <ol class="pipe">
-    <li><b>Fetch</b><span>Public videos from Instagram, YouTube, TikTok and Vimeo, or a file you upload.</span></li>
-    <li><b>Cut</b><span>Scene changes become keyframes the agent's vision model can see.</span></li>
-    <li><b>Listen</b><span>Speech becomes a timed transcript, in more than 50 languages.</span></li>
-    <li><b>Read</b><span>Captions, overlays and product names on screen become text.</span></li>
-    <li><b>Summarise</b><span>One short page: what happens, who says what, and when.</span></li>
-    <li><b>Remember</b><span>Saved to the agent's memory, ready to search next week.</span></li>
-  </ol>
 </div></section>
-<section class="band" style="background:var(--soft)"><div class="wrap">
-  <h2>Watch, learn, remember</h2>
-  <div class="three">
-    <div class="pil"><svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.2"><g id="fr"><rect x="20" y="20" width="44" height="78" rx="6"/></g><use href="#fr" x="56"/><use href="#fr" x="112"/><path d="M200 59h24m-8-8 8 8-8 8"/><path d="M240 34h44M240 50h36M240 66h44M240 82h28" stroke-linecap="round"/><path d="M20 120h44m12 0h44m12 0h44" stroke-dasharray="2 5"/></svg><h3>Watch</h3><p class="mut">Instagram Reels, YouTube Shorts and full videos, TikToks, Vimeo, or a file you upload. The agent gets keyframes, a timed transcript, on-screen text and a summary.</p></div>
-    <div class="pil"><svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.2"><g id="cl"><rect width="22" height="38" rx="4"/></g><use href="#cl" x="40" y="14"/><use href="#cl" x="70" y="14"/><use href="#cl" x="100" y="14"/><use href="#cl" x="130" y="14"/><use href="#cl" x="160" y="14"/><use href="#cl" x="40" y="62"/><use href="#cl" x="70" y="62"/><use href="#cl" x="100" y="62"/><use href="#cl" x="130" y="62"/><use href="#cl" x="160" y="62"/><path d="M200 58h30m-8-8 8 8-8 8"/><rect x="242" y="30" width="40" height="56" rx="6"/><path d="M250 46h24M250 58h24M250 70h14" stroke-linecap="round"/><path d="M40 122h142" stroke-dasharray="2 5"/></svg><h3>Datasets</h3><p class="mut">Ready-made, licensed video datasets with labels, or describe one and let your agent collect, clip and label it from links and uploads.</p></div>
-    <div class="pil"><svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 112h260"/><g id="mm"><rect y="-46" width="20" height="36" rx="4"/><circle cx="10" cy="0" r="3" fill="currentColor"/></g><use href="#mm" x="34" y="112"/><use href="#mm" x="92" y="112"/><use href="#mm" x="132" y="112"/><use href="#mm" x="210" y="112"/><circle cx="102" cy="48" r="30" stroke-dasharray="3 4"/><path d="M124 70l20 20" stroke-linecap="round"/></svg><h3>Memory</h3><p class="mut">Everything an agent watches goes into a memory it can search later: "the pasta Reel from Tuesday", "every clip where the logo appears".</p></div>
+
+<section class="band" id="how"><div class="wrap">
+  <div class="center"><h2>Three Layers From Every Link.</h2><p class="lede">What a video becomes once your agent has watched it.</p></div>
+  <div class="layers">
+    <div class="lcol l">
+      <div class="panel call-c" style="order:3"><div class="hd"><span class="tag">Layer 3</span><span>Memory</span></div><p>Linked to everything it watched before.</p><p>Each video joins a searchable memory, connected by people, places, products and topics.</p></div>
+      <div class="panel call-c" style="order:1"><div class="hd"><span class="tag">Layer 1</span><span>Frames</span></div><p>Every scene change, kept as a frame.</p><p>Keyframes the agent's vision model can see, each with its timestamp.</p></div>
+    </div>
+    <svg viewBox="0 0 520 560" role="img" aria-label="Three stacked layers: frames at the bottom, words in the middle, memory on top">
+      <defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171922"/><stop offset="1" stop-color="#0b0c10"/></linearGradient></defs>
+      <g id="plates"></g>
+    </svg>
+    <div class="lcol r">
+      <div class="panel call-c" style="order:2"><div class="hd"><span class="tag">Layer 2</span><span>Words</span></div><p>Everything said and shown, as text.</p><p>A timed transcript plus captions, overlays and product names read off the screen.</p></div>
+    </div>
   </div>
+</div></section>
+
+<section class="band" id="bento"><canvas class="bento-bg" id="bg2" aria-hidden="true"></canvas><div class="wrap">
+  <div class="center"><h2>Built For How Agents See.</h2></div>
+  <div class="bento">
+    <div class="panel bc w3"><h3>One small result</h3><p class="mut">Frames, words and a summary in one reply that fits any context window.</p>
+      <div class="viz"><dl class="kv"><div class="h"><span>● glance_watch_c9pk2.json</span><span style="color:var(--dim)">0:32</span></div><dt>keyframes</dt><dd>6 frames</dd><dt>transcript</dt><dd>4 lines · English</dd><dt>on-screen text</dt><dd>3 items</dd><dt>status</dt><dd><span class="ok">ok</span></dd></dl></div></div>
+    <div class="panel bc w3"><h3>Answers point to the second</h3><p class="mut">Ask in plain words. Glance finds the moment by what was said, what was shown or both.</p>
+      <div class="viz"><svg id="tl" viewBox="0 0 520 220" preserveAspectRatio="xMidYMid meet"></svg></div></div>
+    <div class="panel bc w2"><h3>Works with your agent</h3><p class="mut">An MCP server, a ChatGPT app and a REST API.</p><div class="viz"><svg id="orb" viewBox="0 0 320 220"></svg></div></div>
+    <div class="panel bc w2"><h3>Memory that links</h3><p class="mut">Videos connect through what they share.</p><div class="viz"><svg id="gr" viewBox="0 0 320 220"></svg></div></div>
+    <div class="panel bc w2"><h3>Datasets that grow</h3><p class="mut">Every labelled clip adds to a versioned set.</p><div class="viz"><svg id="bars" viewBox="0 0 320 220"></svg></div></div>
+  </div>
+  <p class="note center">Illustrative figures.</p>
 </div></section>
 
 <section class="band" id="datasets"><div class="wrap split">
   <div>
-    <h2>Video datasets, ready or made to order</h2>
-    <p class="lede">Pick a curated set, or tell your agent what you need. Glance finds matching clips, cuts them to the moment, labels each one and gives you a versioned dataset to train or evaluate on.</p>
-    <div class="codehead"><span class="lab" style="margin:0">Ask your agent</span></div>
-    <pre class="code"><code>glance.dataset.build(
-  describe="close-ups of hands kneading dough",
+    <h2>Video Datasets, Ready Or Made To Order.</h2>
+    <p class="lede">Pick a curated set, or describe one. Your agent finds matching clips, cuts them to the moment and labels each one.</p>
+    <div class="panel" style="margin-top:28px"><pre class="code"><code>glance.dataset.build(
+  describe="hands kneading dough, close up",
   sources=["my-uploads", "licensed"],
   clips=2000, length="3-8s",
-  labels=["action", "hand-count", "surface"]
-)</code></pre>
+  labels=["action", "hand_count", "surface"]
+)</code></pre></div>
   </div>
   <div>
-    <div class="scroll"><table class="stack">
+    <div class="panel scroll"><table class="stack">
       <thead><tr><th>Dataset</th><th class="n">Clips</th><th class="n">Hours</th><th>Labels</th></tr></thead>
       <tbody id="ds"></tbody>
     </table></div>
@@ -210,57 +269,40 @@ footer .wrap>:first-child{margin-right:auto}
   </div>
 </div></section>
 
-<section class="band" id="memory" style="background:var(--soft)"><div class="wrap split">
+<section class="band" id="memory"><div class="wrap split">
   <div>
-    <h2>An agent that remembers what it watched</h2>
-    <p class="lede">Each video becomes a memory: when it was watched, what happened in it, who said what. Agents search it in plain words, across sessions and across tools.</p>
-    <p class="lede">Memory is private to your workspace. Delete one video or all of them at any time.</p>
+    <h2>An Agent That Remembers What It Watched.</h2>
+    <p class="lede">Each video becomes a memory: when it was watched, what happened, who said what. Agents search it in plain words, across sessions and tools.</p>
+    <p class="lede">Private to your workspace. Forget one video or all of them at any time.</p>
   </div>
-  <div class="mem">
-    <label for="mq">Search this agent's video memory</label>
+  <div class="panel mem">
+    <label class="lab" for="mq">Search video memory</label>
     <input id="mq" type="search" value="pancake" autocomplete="off">
     <div id="ml"></div>
   </div>
 </div></section>
 
-<section class="band" id="api"><div class="wrap split">
-  <div>
-    <h2>Five tools, any agent</h2>
-    <p class="lede">Glance runs as an MCP server, a ChatGPT app and a plain REST API. Add it once and every agent you use can watch.</p>
-    <table style="margin-top:28px"><tbody id="tools"></tbody></table>
-  </div>
-  <div>
-    <div class="codehead"><span class="lab" style="margin:0">MCP config</span><button class="btn ghost" id="copy2">Copy</button></div>
-    <pre class="code" id="cfg"><code>{
-  "mcpServers": {
-    "glance": {
-      "url": "https://mcp.glance.video",
-      "headers": { "Authorization": "Bearer gl_live_…" }
-    }
-  }
-}</code></pre>
-    <div class="codehead"><span class="lab" style="margin:0">REST</span></div>
-    <pre class="code"><code>curl https://api.glance.video/v1/watch \
-  -H "Authorization: Bearer gl_live_…" \
-  -d url=https://youtube.com/shorts/xK2…</code></pre>
-    <p class="note">Glance only opens public videos and files you upload, and follows each platform's terms.</p>
+<section class="band" id="setup"><div class="wrap">
+  <div class="center"><h2>Set Up In Three Steps.</h2></div>
+  <div class="setup">
+    <div class="dither"><div class="term"><div class="tb"><span class="dots"><i></i><i></i><i></i></span><span id="tt">npx glance-mcp</span><button id="c2">Copy</button></div><pre id="tp"></pre></div></div>
+    <div class="steps" role="tablist" id="steps"></div>
   </div>
 </div></section>
 
-<section class="band" id="pricing" style="background:var(--soft)"><div class="wrap">
-  <h2>Pay for minutes watched</h2>
+<section class="band" id="pricing"><div class="wrap">
+  <div class="center"><h2>Pay For Minutes Watched.</h2></div>
   <div class="price" id="tiers"></div>
-  <p class="note">Sample pricing.</p>
+  <p class="note center">Sample pricing.</p>
 </div></section>
 
-<section class="band end"><div class="wrap">
-  <h2>Give your agent eyes</h2>
-  <p class="lede" style="margin-inline:auto">Copy one line into your agent and send it a link.</p>
-  <div class="btns"><button class="btn" id="copy3" data-copy="Connect Glance to your agent - https://glance.video/llms.txt">Copy the connect line</button><a class="btn ghost" href="#api">Read the docs</a></div>
+<section class="band end center"><div class="wrap">
+  <h2>Give Your Agent Eyes.</h2>
+  <p class="lede">One command, then send it a link.</p>
+  <div class="row"><a class="btn" href="#setup">Get API key <span class="chev">›</span></a><span class="cmd"><span>npx glance-mcp@latest</span><button id="c3" data-copy="npx glance-mcp@latest" aria-label="Copy install command">COPY</button></span></div>
 </div></section>
 
-<footer><div class="wrap"><span>Glance · video for AI agents</span><a href="#watch">Watch</a><a href="#datasets">Datasets</a><a href="#memory">Memory</a><a href="#pricing">Pricing</a><span>hello@glance.video</span></div></footer>
-
+<footer><div class="wrap"><span>Glance · video for AI agents</span><a href="#how">How it works</a><a href="#datasets">Datasets</a><a href="#memory">Memory</a><a href="#pricing">Pricing</a><span style="text-transform:none">hello@glance.video</span></div></footer>
 <script>
 {
 const R=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
@@ -281,14 +323,6 @@ const K={
 const kinds=Object.keys(K);
 const thumb=(kind,seed,w=90,h=160,ui=true)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d'),r=R(seed);K[kind](c,w,h,r);if(ui){c.fillStyle=lin(c,h*.7,h,'rgba(0,0,0,0)','rgba(0,0,0,.45)');c.fillRect(0,h*.7,w,h*.3);c.fillStyle='rgba(255,255,255,.9)';c.fillRect(w*.08,h*.86,w*(.35+r()*.3),h*.022);c.fillRect(w*.08,h*.91,w*(.2+r()*.3),h*.022);for(let i=0;i<3;i++){c.beginPath();c.arc(w*.88,h*(.6+i*.08),w*.04,0,7);c.fill()}}return cv};
 const paint=(cv,kind,seed,ui)=>{const t=thumb(kind,seed,cv.width,cv.height,ui);cv.getContext('2d').drawImage(t,0,0)};
-
-/* copy */
-const flash=(b,txt)=>{const o=b.textContent;b.textContent=txt;setTimeout(()=>b.textContent=o,1400)};
-const doCopy=async(b,text)=>{try{await navigator.clipboard.writeText(text);flash(b,'COPIED')}catch(e){flash(b,'Select and copy')}};
-['copy1','copy3'].forEach(id=>{const b=document.getElementById(id);b.addEventListener('click',()=>doCopy(b,b.dataset.copy))});
-const c2=document.getElementById('copy2');c2.addEventListener('click',()=>doCopy(c2,document.getElementById('cfg').textContent));
-
-/* demo */
 const V=[
  {tab:'Instagram Reel',url:'instagram.com/reel/C9pK2…',kind:'food',len:'0:32',
   sum:'A 32-second recipe Reel. A cook mixes banana, eggs and oats, fries three small pancakes and tops them with raspberries. Ends with a prompt to save the recipe.',
@@ -309,17 +343,78 @@ const V=[
   ost:['Agenda item 4','Elm St. protected lanes','Vote: 5–2'],
   q:'How did the vote go?',a:'It passed 5 to 2 at 35:40, after 12 minutes of public comment.'}
 ];
-const tabs=document.getElementById('tabs'),out=document.getElementById('out'),ph=document.getElementById('ph'),phts=document.getElementById('phts'),pb=document.getElementById('pb'),phone=document.getElementById('phone'),urlIn=document.getElementById('url'),plat=document.getElementById('plat');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* hero field: a Reel rendered as characters */
+const hc=document.getElementById('fx'),hx=hc.getContext('2d');
+const SYM='#$%&*+=-:;<>/\\|{}()X08@B~';
+const HERO=['skate','aurora','mountain','dance','city','sea'];
+const STY=Array.from({length:17},(_,k)=>{const v=k/16,r=60+v*160|0,g=78+v*160|0,b=200+v*55|0;return `rgba(${r},${g},${b},${Math.min(1,.04+v*1.05).toFixed(3)})`});
+let F=null,si=0,fade=1,scan=0,lastT=0,heroVis=true,switchAt=0;
+const lumOf=(kind,seed)=>{const t=thumb(kind,seed,F.fc*F.cw/2|0,F.fr*F.ch/2|0,false),c=document.createElement('canvas');c.width=F.fc;c.height=F.fr;const x=c.getContext('2d');x.drawImage(t,0,0,F.fc,F.fr);const d=x.getImageData(0,0,F.fc,F.fr).data,L=new Float32Array(F.fc*F.fr);let lo=1,hi=0;for(let i=0;i<L.length;i++){const v=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;L[i]=v;lo=Math.min(lo,v);hi=Math.max(hi,v)}for(let i=0;i<L.length;i++)L[i]=Math.pow((L[i]-lo)/(hi-lo||1),1.4);return L};
+function fsize(){
+  const w=hc.clientWidth,h=hc.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
+  hc.width=w*d;hc.height=h*d;hx.setTransform(d,0,0,d,0,0);
+  const sm=w<760,cw=sm?10:12,ch=Math.round(cw*1.6),cols=Math.ceil(w/cw),rows=Math.ceil(h/ch);
+  const fr=Math.round(rows*(sm?.3:.84)),fc=Math.max(8,Math.round(fr*ch*9/16/cw));
+  F={w,h,sm,cw,ch,cols,rows,fr,fc,c0:sm?Math.round((cols-fc)/2):Math.round(cols*.94-fc),r0:sm?Math.round(rows*.69):Math.round((rows-fr)/2+rows*.05),sym:Array.from({length:cols*rows},()=>SYM[Math.random()*SYM.length|0]),n:Float32Array.from({length:cols*rows},()=>Math.random())};
+  F.A=lumOf(HERO[si%HERO.length],si*31+7);F.B=F.A;fade=1;hx.font=`${cw}px "Geist Mono",monospace`;hx.textBaseline='top';fdraw();
+}
+function fdraw(){
+  if(!F)return;const{cols,rows,cw,ch,fc,fr,c0,r0,sm,A,B,sym,n}=F;
+  hx.clearRect(0,0,F.w,F.h);
+  const gx=c0+fc/2,gy=r0+fr/2,rx=fc*1.1,ry=fr*.75;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const i=r*cols+c,lc=c-c0,lr=r-r0,dx=(c-gx)/rx,dy=(r-gy)/ry;
+    let v=(.02+n[i]*.06)*(sm?1:Math.min(1,.35+c/cols))+.2*Math.exp(-(dx*dx+dy*dy)*1.4);
+    if(lc>=0&&lc<fc&&lr>=0&&lr<fr){
+      const e=Math.min(lc+1,fc-lc,lr+1,fr-lr),m=Math.min(1,e/2),j=lr*fc+lc;
+      let L=B[j]*fade+A[j]*(1-fade);L=.05+L*.95;if(e===1)L=Math.max(L,.5);
+      if(Math.abs(lr-scan)<1.2)L=Math.min(1,L+.35);
+      v=v*(1-m)+L*m*(.85+n[i]*.15);
+    }
+    if(v<.035)continue;
+    hx.fillStyle=STY[Math.min(16,v*16|0)];hx.fillText(sym[i],c*cw,r*ch);
+  }
+}
+const ftick=ts=>{
+  if(!heroVis||still){lastT=0;return}
+  requestAnimationFrame(ftick);
+  if(ts-lastT<70)return;lastT=ts;if(!F)return;
+  for(let k=0;k<F.sym.length*.02;k++)F.sym[Math.random()*F.sym.length|0]=SYM[Math.random()*SYM.length|0];
+  scan=(scan+.45)%(F.fr+12);
+  if(!switchAt)switchAt=ts+7000;
+  if(ts>switchAt){switchAt=ts+7000;si++;F.A=F.B;F.B=lumOf(HERO[si%HERO.length],si*31+7);fade=0}
+  if(fade<1)fade=Math.min(1,fade+.06);
+  fdraw();
+};
+const fro=new ResizeObserver(fsize);fro.observe(hc);
+const fio=new IntersectionObserver(e=>{const was=heroVis;heroVis=e[0].isIntersecting;if(heroVis&&!was&&!still)requestAnimationFrame(ftick)});fio.observe(hc);
+if(!still)requestAnimationFrame(ftick);
+document.fonts&&document.fonts.ready.then(fsize);
+
+/* bento background: quiet static field glowing from the lower edge */
+const bg=document.getElementById('bg2'),bx=bg.getContext('2d');
+const bgDraw=()=>{const w=bg.clientWidth,h=bg.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w)return;bg.width=w*d;bg.height=h*d;bx.setTransform(d,0,0,d,0,0);const cw=13,ch=21;bx.font=`${cw}px "Geist Mono",monospace`;bx.textBaseline='top';const r=R(42);
+  for(let y=0;y<h;y+=ch)for(let x=0;x<w;x+=cw){const ex=Math.min(x,w-x)/w,v=.03+r()*.05+.45*Math.exp(-((((h-y)/h)*2.6)**2))*(.4+r()*.6)+.25*Math.exp(-((ex*7)**2))*(y/h);if(v<.05)continue;bx.fillStyle=STY[Math.min(16,v*16|0)];bx.fillText(SYM[r()*SYM.length|0],x,y)}};
+const bro=new ResizeObserver(bgDraw);bro.observe(bg);
+
+/* copy */
+const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1400)};
+const doCopy=async(b,t)=>{try{await navigator.clipboard.writeText(t);flash(b,'COPIED')}catch(e){flash(b,'SELECT')}};
+['c1','c3'].forEach(id=>{const b=document.getElementById(id);b.addEventListener('click',()=>doCopy(b,b.dataset.copy))});
+
+/* demo */
+const tabs=document.getElementById('tabs'),out=document.getElementById('out'),ph=document.getElementById('ph'),phts=document.getElementById('phts'),pb=document.getElementById('pb'),phone=document.getElementById('phone'),urlIn=document.getElementById('url'),plat=document.getElementById('plat');
 const PL=['Reel','Short','YouTube'];
-tabs.innerHTML='Try '+V.map((v,i)=>`<button type="button" class="tab" role="tab" id="tab${i}" aria-selected="false">${esc(v.tab)}</button>`).join('');
-let run=0,cur=0,timer=0,inView=true,frame=0;
+tabs.innerHTML='<span class="lab" style="margin-right:4px">Try</span>'+V.map((v,i)=>`<button type="button" class="tab" role="tab" id="tab${i}" aria-selected="false">${esc(v.tab)}</button>`).join('');
+let run=0,timer=0,inView=true,frame=0;
 const sec=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
 const setFrame=(v,i,k)=>{frame=k;paint(ph,v.kind,i*100+k*13+5,true);phts.textContent=v.ts[k]+' / '+v.len;pb.style.width=(sec(v.ts[k])/sec(v.len)*100)+'%';out.querySelectorAll('.kf').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))};
 function build(v,i,shown){
-  out.innerHTML=`<div><code class="call">glance.watch("https://${esc(v.url)}")</code><span class="st" id="st"><i></i>Watching</span></div>
+  out.innerHTML=`<div><code class="call">glance.watch("https://${esc(v.url)}")</code><span class="st" id="st"><i></i>WATCHING</span></div>
   <div class="s"><div class="lab">Keyframes</div><div class="strip">${v.ts.map((t,k)=>`<button type="button" class="kf s" aria-pressed="false" data-k="${k}"><canvas width="90" height="160"></canvas>${esc(t)}</button>`).join('')}</div></div>
   <div class="s"><div class="lab">Transcript</div><ul class="tr">${v.tr.map(([t,s])=>`<li class="s"><time>${esc(t)}</time><span>${esc(s)}</span></li>`).join('')}</ul></div>
   <div class="s"><div class="lab">On-screen text</div><div class="chips">${v.ost.map(s=>`<span class="s">${esc(s)}</span>`).join('')}</div></div>
@@ -329,49 +424,73 @@ function build(v,i,shown){
   out.querySelectorAll('.kf').forEach(b=>b.addEventListener('click',()=>{clearInterval(timer);phone.classList.remove('on');setFrame(v,i,+b.dataset.k)}));
   if(shown)out.querySelectorAll('.s').forEach(e=>e.classList.add('on'));
 }
-const finish=(v)=>{const st=document.getElementById('st');if(st){st.className='st done';st.innerHTML='<i></i>Watched in '+(v.len.length>4?'38':'2.1')+' s'}};
+const finish=v=>{const st=document.getElementById('st');if(st){st.className='st done';st.innerHTML='<i></i>WATCHED'}};
 async function play(i,typed){
-  const id=++run,v=V[i];cur=i;clearInterval(timer);
-  [...tabs.querySelectorAll('.tab')].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  const id=++run,v=V[i];clearInterval(timer);
+  tabs.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
   plat.textContent=PL[i];
   if(still){urlIn.value=typed||'https://'+v.url;build(v,i,true);setFrame(v,i,0);finish(v);return}
-  if(!typed){urlIn.value='';for(const ch of 'https://'+v.url){if(id!==run)return;urlIn.value+=ch;await wait(28)}}
+  if(!typed){urlIn.value='';for(const ch of 'https://'+v.url){if(id!==run)return;urlIn.value+=ch;await wait(26)}}
   build(v,i,false);setFrame(v,i,0);phone.classList.add('on');
   timer=setInterval(()=>setFrame(v,i,(frame+1)%v.ts.length),700);
-  for(const e of out.querySelectorAll('.s')){if(id!==run)return;await wait(e.classList.contains('kf')||e.tagName==='SPAN'?140:300);e.classList.add('on')}
+  for(const e of out.querySelectorAll('.s')){if(id!==run)return;await wait(e.classList.contains('kf')||e.tagName==='SPAN'?130:280);e.classList.add('on')}
   if(id!==run)return;finish(v);await wait(1600);clearInterval(timer);phone.classList.remove('on');setFrame(v,i,0);
-  await wait(5000);
-  while(id===run&&!inView)await wait(800);
+  await wait(5000);while(id===run&&!inView)await wait(800);
   if(id===run&&!typed)play((i+1)%V.length);
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)play(+b.id.slice(3))});
-document.getElementById('bar').addEventListener('submit',e=>{e.preventDefault();const u=urlIn.value.trim().toLowerCase();if(!u)return;const i=u.includes('instagram')||u.includes('tiktok')?0:u.includes('shorts')?1:u.includes('youtu')?2:0;play(i,urlIn.value.trim())});
+document.getElementById('bar').addEventListener('submit',e=>{e.preventDefault();const u=urlIn.value.trim().toLowerCase();if(!u)return;play(u.includes('instagram')||u.includes('tiktok')?0:u.includes('shorts')?1:u.includes('youtu')?2:0,urlIn.value.trim())});
 urlIn.addEventListener('input',()=>{run++;clearInterval(timer);phone.classList.remove('on')});
 const vio=new IntersectionObserver(e=>{inView=e[0].isIntersecting});vio.observe(document.getElementById('watch'));
 play(0);
 
+/* layers: three isometric plates */
+const plate=(ty,inner)=>`<g><polygon points="87,${ty+100} 260,${ty+200} 260,${ty+214} 87,${ty+114}" fill="#08090c" stroke="#262935"/><polygon points="260,${ty+200} 433,${ty+100} 433,${ty+114} 260,${ty+214}" fill="#0d0e13" stroke="#262935"/><g transform="matrix(.866,.5,-.866,.5,260,${ty})"><rect width="200" height="200" fill="url(#pg)" stroke="#3a3e50"/>${inner}</g></g>`;
+const FC=['#e8c597','#7fb4e3','#9bcf7a','#3a2c62','#ff7a59','#43c0de','#f6b26b','#cdbfa8','#5f9a48'];
+const L1=FC.map((c,k)=>`<rect x="${10+(k%3)*62}" y="${10+(k/3|0)*62}" width="56" height="56" rx="3" fill="${c}" opacity=".85"/>`).join('');
+const L2=[['0:01','three ingredients'],['0:06','one banana, two eggs'],['0:14','two minutes a side'],['0:27','save this for sunday']].map(([t,s],k)=>`<text x="14" y="${36+k*24}" font-family="Geist Mono,monospace" font-size="11" fill="#5d6170">${t}</text><text x="52" y="${36+k*24}" font-family="Geist Mono,monospace" font-size="11" fill="#dfe3ff">${s}</text>`).join('')+`<rect x="14" y="142" width="86" height="20" rx="2" fill="none" stroke="#a9dcff"/><text x="22" y="156" font-family="Geist Mono,monospace" font-size="10" fill="#a9dcff">NO FLOUR</text><rect x="108" y="142" width="76" height="20" rx="2" fill="none" stroke="#a9dcff"/><text x="116" y="156" font-family="Geist Mono,monospace" font-size="10" fill="#a9dcff">3 ITEMS</text>`;
+const NP=[[30,40],[80,22],[150,36],[110,80],[46,120],[170,110],[96,150],[160,170],[30,176]],NE=[[0,1],[1,2],[1,3],[3,4],[3,5],[2,5],[4,6],[5,7],[6,7],[4,8],[0,3]];
+const L3=`<g filter="url(#glow)">${NE.map(([a,b])=>`<line x1="${NP[a][0]}" y1="${NP[a][1]}" x2="${NP[b][0]}" y2="${NP[b][1]}" stroke="#7f9bff" stroke-width="1.4"/>`).join('')}${NP.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="${k===3?7:4.5}" fill="${k===3?'#a9dcff':'#dfe6ff'}"/>`).join('')}</g>`;
+document.getElementById('plates').innerHTML=plate(322,L1)+plate(184,L2)+plate(46,L3);
+
+/* bento visuals */
+const T=(x,y,s,c='#9095a3',a='start',sz=11)=>`<text x="${x}" y="${y}" font-family="Geist Mono,monospace" font-size="${sz}" fill="${c}" text-anchor="${a}">${esc(s)}</text>`;
+document.getElementById('tl').innerHTML=`${T(24,40,'> how long does each side cook?','#dfe3ff','start',13)}<line x1="24" y1="130" x2="496" y2="130" stroke="#23252e" stroke-width="6" stroke-linecap="round"/>${[[0,'#5d6170'],[.19,'#5d6170'],[.44,'#3ecf6e'],[.84,'#5d6170']].map(([p,c])=>`<line x1="${24+p*472}" y1="122" x2="${24+p*472}" y2="138" stroke="${c}" stroke-width="2"/>`).join('')}<line x1="24" y1="130" x2="231" y2="130" stroke="#7f9bff" stroke-width="6" stroke-linecap="round"/><circle cx="231" cy="130" r="9" fill="none" stroke="#3ecf6e" stroke-width="2"/><circle cx="231" cy="130" r="3.5" fill="#3ecf6e"/>${T(231,100,'0:14 · spoken + shown','#c5f5d4','middle',12)}${T(24,162,'0:00')}${T(496,162,'0:32','#9095a3','end')}<g>${[['Spoken','#7f9bff',24],['Shown','#a9dcff',128],['Both','#3ecf6e',226]].map(([l,c,x])=>`<rect x="${x}" y="182" width="90" height="26" rx="4" fill="none" stroke="#23252e"/><circle cx="${x+14}" cy="195" r="3.5" fill="${c}"/>${T(x+24,199,l,'#cfd3dc')}`).join('')}</g>`;
+document.getElementById('orb').innerHTML=`<circle cx="160" cy="110" r="76" fill="none" stroke="#23252e"/><circle cx="160" cy="110" r="46" fill="none" stroke="#23252e" stroke-dasharray="2 4"/><rect x="138" y="88" width="44" height="44" rx="10" fill="#111319" stroke="#3a3e50"/><rect x="152" y="96" width="16" height="28" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="160" cy="110" r="4" fill="none" stroke="#fff" stroke-width="1.4"/>${[['Claude',-90],['ChatGPT',-18],['Cursor',54],['Gemini',126],['MCP',198]].map(([l,a])=>{const x=160+76*Math.cos(a*Math.PI/180),y=110+76*Math.sin(a*Math.PI/180);return `<circle cx="${x}" cy="${y}" r="5" fill="#0c0d11" stroke="#7f9bff" stroke-width="1.5"/>${T(x+(x<150?-10:x>170?10:0),y+(y<60?-12:y>160?20:4),l,'#cfd3dc',x<150?'end':x>170?'start':'middle')}`}).join('')}`;
+const GN=[[60,60,'pancakes'],[160,40,'recipe'],[250,72,'banana'],[120,130,'vegan'],[210,150,'breakfast'],[60,178,'oats']],GE=[[0,1],[1,2],[0,3],[3,4],[1,4],[3,5],[0,5],[2,4]];
+document.getElementById('gr').innerHTML=GE.map(([a,b])=>`<line x1="${GN[a][0]}" y1="${GN[a][1]}" x2="${GN[b][0]}" y2="${GN[b][1]}" stroke="${a===0||b===0?'#7f9bff':'#2e3140'}" stroke-width="1.3"/>`).join('')+GN.map(([x,y,l],k)=>`<circle cx="${x}" cy="${y}" r="${k?4:7}" fill="${k?'#dfe6ff':'#a9dcff'}"/>${T(x+(k?9:12),y+4,l,k?'#9095a3':'#fff')}`).join('');
+const BV=[22,30,28,41,47,52,61,70];
+document.getElementById('bars').innerHTML=BV.map((v,k)=>{const h=v*2,x=26+k*36;return `<rect x="${x}" y="${186-h}" width="24" height="${h}" rx="2" fill="${k===BV.length-1?'#a9dcff':'#2a3050'}"/>`}).join('')+`<line x1="20" y1="186" x2="304" y2="186" stroke="#23252e"/>${T(26,206,'wk 1')}${T(304,206,'wk 8','#9095a3','end')}${T(278,38,'7,000 clips','#fff','end',12)}`;
+
 /* datasets */
 const DS=[['Hands in the kitchen','Cutting, kneading, pouring, plating','action, tool, ingredient',12400,96],['Street motion','Pedestrians, bikes and cars at crossings','box, track, class',8900,210],['Sports technique','Short clips of tricks, swings and kicks','sport, move, outcome',21300,64],['Talking heads','People speaking to camera, many languages','transcript, language, emotion',40100,520],['Products on screen','Items shown in creator videos','brand, category, timestamp',15700,48]];
-document.getElementById('ds').innerHTML=DS.map(d=>`<tr><td>${esc(d[0])}<small>${esc(d[1])}</small></td><td class="n">${d[3].toLocaleString()}</td><td class="n">${d[4]}</td><td>${esc(d[2])}</td></tr>`).join('');
+document.getElementById('ds').innerHTML=DS.map(d=>`<tr><td>${esc(d[0])}<small>${esc(d[1])}</small></td><td class="n" data-l="Clips">${d[3].toLocaleString('en-US')}</td><td class="n" data-l="Hours">${d[4]}</td><td class="lb" data-l="Labels">${esc(d[2])}</td></tr>`).join('');
 
 /* memory */
 const M=[['3-ingredient pancakes','Instagram Reel · recipe, banana, oats','Tue 2 Dec','food',5],['Kickflip in slow motion','YouTube Short · skateboarding tip','Mon 1 Dec','skate',105],['Elm Street bike lane vote','YouTube · council meeting, passed 5–2','Fri 28 Nov','council',205],['Desert drive at golden hour','TikTok · travel, Morocco','Thu 27 Nov','desert',41],['Northern lights timelapse','YouTube Short · Tromsø, aurora','Wed 26 Nov','aurora',52],['Banana oat pancake, no eggs','Instagram Reel · vegan recipe','Mon 24 Nov','food',63],['Rooftop city at night','Instagram Reel · timelapse','Sat 22 Nov','city',74]];
 const ml=document.getElementById('ml'),mq=document.getElementById('mq');
-function mem(){
-  const q=mq.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
-  const rows=M.filter(m=>!words.length||words.every(w=>(m[0]+' '+m[1]).toLowerCase().includes(w)));
-  ml.innerHTML=rows.length?rows.map((m,i)=>`<div class="mrow${words.length?' hit':''}"><canvas width="44" height="78" data-i="${M.indexOf(m)}"></canvas><div>${esc(m[0])}<small>${esc(m[1])}</small></div><time>${esc(m[2])}</time></div>`).join(''):`<div class="empty">Nothing in memory matches "${esc(mq.value)}".</div>`;
-  ml.querySelectorAll('canvas').forEach(cv=>{const m=M[+cv.dataset.i];paint(cv,m[3],m[4],false)});
-}
+function mem(){const w=mq.value.trim().toLowerCase().split(/\s+/).filter(Boolean),rows=M.filter(m=>w.every(x=>(m[0]+' '+m[1]).toLowerCase().includes(x)));
+  ml.innerHTML=rows.length?rows.map(m=>`<div class="mrow"><canvas width="40" height="71" data-i="${M.indexOf(m)}"></canvas><div>${esc(m[0])}<small>${esc(m[1])}</small></div><time>${esc(m[2])}</time></div>`).join(''):`<div class="empty">Nothing in memory matches “${esc(mq.value)}”.</div>`;
+  ml.querySelectorAll('canvas').forEach(cv=>{const m=M[+cv.dataset.i];paint(cv,m[3],m[4],false)})}
 mq.addEventListener('input',mem);mem();
 
-/* tools */
-const T=[['watch(url)','Summary, keyframes, transcript, on-screen text'],['ask(url, question)','An answer with timestamps'],['frames(url, from, to)','Every frame in a time range'],['remember / recall(query)','Save to and search video memory'],['dataset.build(describe)','Collect, clip and label a dataset']];
-document.getElementById('tools').innerHTML=T.map(t=>`<tr><td><code>${esc(t[0])}</code></td><td class="mut">${esc(t[1])}</td></tr>`).join('');
+/* setup */
+const ST=[
+ {n:'01',t:'Install in one command',d:'Runs the Glance MCP server, or points your agent at the hosted one.',bar:'npx glance-mcp',copy:'npx glance-mcp@latest init',
+  body:'<span class="c">$</span> npx glance-mcp@latest init\n\n<b>glance</b> <span class="c">0.4.0 (sample)</span>\n<span class="c">video for agents: watch, datasets, memory</span>\n\n<span class="c">COMMANDS</span>\n<span class="k">watch</span>    watch  ask  frames\n<span class="k">memory</span>   remember  recall  forget\n<span class="k">data</span>     dataset.build  dataset.list  export\n\n<span class="g">✓</span> API key saved to ~/.glance'},
+ {n:'02',t:'Connect your agent',d:'Claude Code, Claude Desktop, ChatGPT, Cursor or any MCP client.',bar:'claude mcp add',copy:'claude mcp add glance -- npx glance-mcp@latest',
+  body:'<span class="c">$</span> claude mcp add glance -- npx glance-mcp@latest\n<span class="g">✓</span> Added MCP server glance\n\n<span class="c"># or in any MCP client config</span>\n{\n  "mcpServers": {\n    "glance": {\n      "command": "npx",\n      "args": ["glance-mcp@latest"]\n    }\n  }\n}'},
+ {n:'03',t:'Send it a link',d:'Ask about any public video. Your agent watches it and remembers it.',bar:'claude',copy:'Watch https://instagram.com/reel/C9pK2 and give me the recipe',
+  body:'<span class="c">&gt;</span> Watch instagram.com/reel/C9pK2… and give me the recipe\n\n<span class="k">● glance.watch</span> <span class="c">reel · 0:32 · 6 frames</span>\n<span class="k">● glance.remember</span> <span class="c">saved to memory</span>\n\n3-ingredient pancakes\n· 1 ripe banana, 2 eggs, ½ cup oats\n· medium heat, 2 minutes a side <span class="c">(0:14)</span>\n· top with raspberries <span class="c">(0:24)</span>'}];
+const steps=document.getElementById('steps'),tp=document.getElementById('tp'),tt=document.getElementById('tt'),c2=document.getElementById('c2');
+steps.innerHTML=ST.map((s,i)=>`<button class="step" role="tab" id="st${i}"><b>${s.n}</b><span>${esc(s.t)}</span><small>${esc(s.d)}</small></button>`).join('');
+let stepI=0;const pickStep=i=>{stepI=i;steps.querySelectorAll('.step').forEach((b,j)=>b.setAttribute('aria-selected',j===i));tp.innerHTML=ST[i].body;tt.textContent=ST[i].bar};
+steps.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)pickStep(+b.id.slice(2))});
+c2.addEventListener('click',()=>doCopy(c2,ST[stepI].copy));pickStep(0);
 
 /* pricing */
-const P=[['Free','$0','For trying it in your agent',['60 minutes watched a month','7-day memory','Public sample datasets'],'Start free',''],['Pro','$29','For people who send their agent videos every day',['1,000 minutes a month','Unlimited memory','Build datasets up to 5,000 clips','$0.02 a minute after that'],'Get Pro','pro'],['Scale','Custom','For teams and products built on video',['Volume pricing','Private datasets and licensing','Memory per user, with SSO','Support with a response time agreement'],'Talk to us','']];
-document.getElementById('tiers').innerHTML=P.map(p=>`<div class="tier ${p[5]}"><h3>${p[0]}</h3><div class="amt">${p[1]}${p[1].startsWith('$')?' <small>/ month</small>':''}</div><p class="mut">${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[5]?'':' ghost'}" href="#top">${p[4]}</a></div>`).join('');
+const P=[['Free','$0','For trying it in your agent',['60 minutes watched a month','7-day memory','Public sample datasets'],'Start free',''],['Pro','$29','For people who send their agent video every day',['1,000 minutes a month','Unlimited memory','Datasets up to 5,000 clips','$0.02 a minute after that'],'Get Pro','pro'],['Scale','Custom','For teams and products built on video',['Volume pricing','Private datasets and licensing','Memory per user, with SSO','Support with an agreed response time'],'Talk to us','']];
+document.getElementById('tiers').innerHTML=P.map(p=>`<div class="panel tier ${p[5]}"><span class="lab">${p[0]}</span><div class="amt">${p[1]}${p[1][0]==='$'?' <small>/ MONTH</small>':''}</div><p class="mut">${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[5]?'':' ghost'}" href="#setup">${p[4]} <span class="chev">›</span></a></div>`).join('');
 }
 </script>
 </body>
