@@ -32,7 +32,6 @@ function Stack({ p }: { p: MotionValue<number> }) {
   return (
     <svg viewBox="0 0 520 560" className="mx-auto block h-auto w-full max-w-[520px]" role="img" aria-label="Three stacked layers: frames at the bottom, words in the middle, memory on top">
       <defs>
-        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
         <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#171922" /><stop offset="1" stopColor="#0b0c10" /></linearGradient>
       </defs>
       <Plate ty={322} y={y1}>
@@ -46,7 +45,11 @@ function Stack({ p }: { p: MotionValue<number> }) {
         <rect x="108" y="142" width="76" height="20" rx="2" fill="none" stroke="#a9dcff" /><text x="116" y="156" fontSize="10" fill="#a9dcff" style={mono}>3 ITEMS</text>
       </Plate>
       <Plate ty={46} y={y3}>
-        <g filter="url(#glow)">
+        <g>
+          {/* A soft halo drawn as a wide faint stroke: a blur filter here re-rasterises on every scroll frame. */}
+          {NE.map(([a, b], k) => (
+            <motion.line key={`h${k}`} x1={NP[a][0]} y1={NP[a][1]} x2={NP[b][0]} y2={NP[b][1]} stroke="#7f9bff" strokeOpacity=".22" strokeWidth="6" strokeLinecap="round" style={{ pathLength: draw }} />
+          ))}
           {NE.map(([a, b], k) => (
             <motion.line key={k} x1={NP[a][0]} y1={NP[a][1]} x2={NP[b][0]} y2={NP[b][1]} stroke="#7f9bff" strokeWidth="1.4" style={{ pathLength: draw }} />
           ))}

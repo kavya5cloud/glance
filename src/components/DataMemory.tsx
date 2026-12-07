@@ -62,10 +62,10 @@ export function Memory() {
             <label htmlFor="mq" className="lab block px-5 pt-5">Search video memory</label>
             <input id="mq" type="search" value={q} onChange={e => setQ(e.target.value)} autoComplete="off"
               className="mx-5 mb-4 mt-2.5 block min-h-12 w-[calc(100%-40px)] rounded-md border border-line bg-bg px-3.5 font-mono text-base text-ink outline-none focus:border-blue" />
-            <motion.div layout className="overflow-hidden">
+            <div className="overflow-hidden">
               <AnimatePresence initial={false}>
                 {rows.map(m => (
-                  <motion.div key={m[0]} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
+                  <motion.div key={m[0]} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
                     className="grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3.5 border-t border-line px-5 py-3">
                     <Frame kind={m[3]} seed={m[4]} w={40} h={71} className="w-10 rounded" />
                     <div>{m[0]}<small className="block text-[13.5px] text-mut">{m[1]}</small></div>
@@ -74,7 +74,7 @@ export function Memory() {
                 ))}
               </AnimatePresence>
               {!rows.length && <p className="border-t border-line px-5 py-4 text-mut">Nothing in memory matches “{q}”.</p>}
-            </motion.div>
+            </div>
           </div>
         </Reveal>
       </div>

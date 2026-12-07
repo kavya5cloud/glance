@@ -34,11 +34,16 @@ export function AsciiField({ mode = 'hero', className = '' }: { mode?: Mode; cla
       return L
     }
 
+    let lastW = 0, lastH = 0
     const size = () => {
-      const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2)
+      const w = cv.clientWidth, h = cv.clientHeight
       if (!w || !h) return
+      // Phones fire resize when the URL bar shows or hides. Only width changes, or big height changes, need a redraw.
+      if (w === lastW && Math.abs(h - lastH) < 160) return
+      lastW = w; lastH = h
+      const small = w < 760, d = Math.min(devicePixelRatio || 1, mode === 'hero' ? (small ? 1.5 : 2) : small ? 1 : 1.5)
       cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0)
-      const sm = w < 760, cw = sm ? 10 : 12, ch = Math.round(cw * 1.6)
+      const sm = small, cw = sm ? 10 : 12, ch = Math.round(cw * 1.6)
       const cols = Math.ceil(w / cw), rows = Math.ceil(h / ch)
       const fr = Math.round(rows * (sm ? 0.3 : 0.84)), fc = Math.max(8, Math.round(fr * ch * 9 / 16 / cw))
       F = {
@@ -87,7 +92,7 @@ export function AsciiField({ mode = 'hero', className = '' }: { mode?: Mode; cla
     const tick = (ts: number) => {
       if (!vis) { last = 0; return }
       raf = requestAnimationFrame(tick)
-      if (ts - last < 70 || !F) return
+      if (ts - last < (F?.sm ? 110 : 70) || !F) return
       last = ts
       for (let k = 0; k < F.sym.length * 0.02; k++) F.sym[(Math.random() * F.sym.length) | 0] = SYM[(Math.random() * SYM.length) | 0]
       scan = (scan + 0.45) % (F.fr + 12)
@@ -104,9 +109,10 @@ export function AsciiField({ mode = 'hero', className = '' }: { mode?: Mode; cla
     })
     io.observe(cv)
     if (mode === 'hero' && !still) raf = requestAnimationFrame(tick)
-    document.fonts?.ready.then(size)
+    document.fonts?.ready.then(() => { lastW = 0; size() })
     return () => { ro.disconnect(); io.disconnect(); cancelAnimationFrame(raf) }
   }, [mode])
 
-  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />
+  const pos = mode === 'hero' ? 'inset-0 h-full' : mode === 'glow-bottom' ? 'inset-x-0 bottom-0 h-full max-h-[560px]' : 'inset-x-0 top-0 h-full max-h-[560px]'
+  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute w-full ${pos} ${className}`} />
 }

@@ -19,8 +19,7 @@ export function UseCases() {
               {USES.map((x, n) => (
                 <button key={x.k} role="tab" aria-selected={n === i} onClick={() => setI(n)}
                   className={`relative min-h-14 shrink-0 px-6 text-left font-mono text-[13px] uppercase tracking-[.08em] transition-colors md:w-56 ${n === i ? 'bg-panel2 text-white' : 'text-dim hover:text-mut'}`}>
-                  {n === i && <motion.span layoutId="usebar" className="absolute inset-y-0 left-0 hidden w-0.5 bg-ice md:block" />}
-                  {n === i && <motion.span layoutId="usebar-m" className="absolute inset-x-0 bottom-0 h-0.5 bg-ice md:hidden" />}
+                  <span className={`absolute bg-ice transition-transform duration-300 max-md:inset-x-0 max-md:bottom-0 max-md:h-0.5 max-md:origin-left md:inset-y-0 md:left-0 md:w-0.5 md:origin-top ${n === i ? 'scale-100' : 'max-md:scale-x-0 md:scale-y-0'}`} />
                   {x.k}
                 </button>
               ))}

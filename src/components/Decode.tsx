@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useInView, useReducedMotion } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { useMedia } from '../lib/hooks'
 
 const GLYPHS = '#$%&*+=<>/\\|{}X08@'
 
@@ -7,7 +8,8 @@ const GLYPHS = '#$%&*+=<>/\\|{}X08@'
 export function Decode({ text, as: Tag = 'h2', className = '', delay = 0 }: { text: string; as?: 'h1' | 'h2' | 'h3'; className?: string; delay?: number }) {
   const ref = useRef<HTMLHeadingElement>(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' })
-  const reduce = useReducedMotion()
+  // On phones the scramble reads as broken text, so headings simply fade in there.
+  const reduce = useReducedMotion() || !useMedia('(min-width: 760px)')
   const [out, setOut] = useState<string[] | null>(null)
 
   useEffect(() => {
@@ -31,6 +33,11 @@ export function Decode({ text, as: Tag = 'h2', className = '', delay = 0 }: { te
 
   const hidden = !inView && !reduce
   const shown = out ?? [...text]
+  if (reduce) return (
+    <Tag ref={ref} className={className}>
+      <motion.span className="block" initial={{ opacity: 0, y: 8 }} animate={inView ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .5, delay: delay / 1000 }}>{text}</motion.span>
+    </Tag>
+  )
   return (
     <Tag ref={ref} className={className} aria-label={text}>
       <span aria-hidden="true" style={hidden ? { visibility: 'hidden' } : undefined}>
