@@ -19,8 +19,9 @@ npm run build   # outputs to dist/
 
 ## Deploy
 
-Every push to `main` builds the site and deploys it to GitHub Pages through `.github/workflows/pages.yml`.
-In the repository's Settings → Pages, set **Source** to **GitHub Actions** once.
+Deployed on Vercel. Settings live in `vercel.json` (Vite, `npm run build`, output `dist`).
+Import the repository once at vercel.com/new; after that every push to `main` deploys to production
+and every other branch gets a preview URL. The home page is served at `/` and the docs at `/docs/`.
 
 ## Structure
 
