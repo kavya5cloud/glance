@@ -45,15 +45,21 @@ checking from a home connection, and solving for the hosted service in milestone
 
 What was said, what was shown, and what it means.
 
-- [ ] Transcription: whisper.cpp locally, or an OpenAI-compatible API (choose by config)
-- [ ] Timed segments, language detection, speaker labels where available; use creator captions when present
-- [ ] On-screen text from keyframes (vision model; merge repeats; `kind`: caption, slide, scene, ui)
-- [ ] Summary written for a model, shaped by `focus` (Claude API)
-- [ ] `ask`: answer from transcript, text and frames, with timestamp citations; sample extra frames near the answer
-- [ ] `frames`: exact times or ranges
-- [ ] Cache results by URL + options so re-watching is free
+- [x] Transcription: Whisper running locally (transformers.js), free; captions used when the video has them
+- [x] Timed segments, language detection, speaker labels where available; use creator captions when present
+- [x] On-screen text from keyframes (local Tesseract OCR; merge repeats; `kind`: caption, slide, scene, ui)
+- [x] Summary: extractive and free; the calling agent writes the real summary (no model call, no cost)
+- [x] `ask`: finds matching speech and on-screen text with timestamps, plus frames at those moments; the agent answers
+- [x] `frames`: exact times or ranges
+- [ ] Cache results by URL + options so re-watching is instant (moved to milestone 4, with memory)
 
 **Done when** `glance ask <watch> "…"` answers correctly with timestamps on a test set of 20 videos.
+
+**Status: built; evaluation set pending.** Decision: Glance is free and runs locally, with no paid APIs.
+29 tests pass, including the full local pipeline on a generated video with speech and captions. Verified on
+a real TikTok (music only: correctly reports no speech). Still to do: a 20-video evaluation set from a home
+connection (YouTube, Instagram, TikTok), and a real-world check of the captions path, which this cloud
+server can't reach. Speaker labels are not provided (no free, light speaker separation yet).
 
 ## 3. Local MCP server
 
@@ -146,8 +152,8 @@ Vercel hosts the website; video processing needs long-running workers, so the AP
 | When | Decision |
 |------|----------|
 | Before 1 | Monorepo layout (proposed: website stays at the root, product in `packages/`) |
-| Before 2 | Transcription: local whisper.cpp, hosted API, or both |
-| Before 2 | Model provider for summaries, on-screen text and `ask` (and who pays for it in the free tool) |
+| ~~Before 2~~ | ~~Transcription~~: decided, free local Whisper + captions |
+| ~~Before 2~~ | ~~Model provider~~: decided, none; the calling agent is the model |
 | Before 5 | Hosting for the API and workers; storage provider |
 | Before 7 | Final prices and limits |
 | Before 10 | Name, domain, and the platform-terms approach (see milestone 9) |

@@ -9,6 +9,8 @@ export type Source = {
   author: string | null
   published_at: string | null
   duration_s: number
+  /** The post's own caption or description, if any. */
+  description?: string | null
 }
 
 export type Keyframe = {
@@ -44,6 +46,10 @@ export type Watch = {
   usage: { minutes: number }
   span: { start: number; end: number }
   dir: string
+  /** Where the transcript came from. */
+  transcript_source: 'captions' | 'auto_captions' | 'whisper' | null
+  /** The video file kept for ask and frames (deleted after 24 hours for downloads). */
+  media_path: string | null
   created_at: string
 }
 
@@ -60,6 +66,12 @@ export type WatchOptions = {
   maxDurationS?: number
   /** Where to keep downloads and frames. Default ~/.glance/watches. */
   dataDir?: string
+  /** Include the timed transcript. Default true. */
+  transcript?: boolean
+  /** Read text from the frames. Default true. */
+  onScreenText?: boolean
+  /** Speech language hint (ISO 639-1), if detection gets it wrong. */
+  language?: string
   /** Called with progress messages. */
   onProgress?: (stage: string, fraction?: number) => void
 }

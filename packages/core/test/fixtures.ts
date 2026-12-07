@@ -31,3 +31,24 @@ export function audioFile(): string {
   if (!existsSync(out)) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=3', '-c:a', 'aac', out])
   return out
 }
+
+/**
+ * A 12 s "recipe Reel": spoken steps (espeak-ng) and burned-in captions that change at 6 s.
+ * Needs espeak-ng; returns null if it isn't installed.
+ */
+export function speechReel(): string | null {
+  mkdirSync(FIX, { recursive: true })
+  const out = join(FIX, 'reel.mp4')
+  if (existsSync(out)) return out
+  const wav = join(FIX, 'speech.wav')
+  try {
+    execFileSync('espeak-ng', ['-s', '150', '-w', wav, 'Mash one ripe banana with a fork. Whisk in two eggs. Fold in four tablespoons of oat flour. Cook small pancakes on medium heat for about ninety seconds per side.'])
+  } catch { return null }
+  const font = ['/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'].find(existsSync)
+  if (!font) return null
+  const cap = (text: string, when: string) => `drawtext=fontfile=${font}:text='${text}':fontsize=60:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=18:x=(w-tw)/2:y=h*0.75:enable='${when}'`
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=720x1280:d=12:r=25', '-i', wav,
+    '-filter_complex', `[0:v]${cap('3-ingredient pancakes', 'lt(t,6)')},${cap('4 tbsp oat flour', 'gte(t,6)')},hue=h='if(gte(t,6),90,0)'[v]`,
+    '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', '-shortest', out])
+  return out
+}

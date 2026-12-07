@@ -3,7 +3,17 @@ import { bin, run } from './exec.js'
 import type { Target } from './source.js'
 import type { Platform, Source, SourceKind } from './types.js'
 
-export type Media = { source: Source; hasVideo: boolean; hasAudio: boolean; width: number | null; height: number | null }
+import { pickCaptions, type CaptionTrack } from './captions.js'
+
+export type Media = {
+  source: Source; hasVideo: boolean; hasAudio: boolean; width: number | null; height: number | null
+  /** The best caption track, if the video has one. */
+  captions: CaptionTrack | null
+  /** The video's language, if the site says. */
+  language: string | null
+  /** The post's caption or description text. */
+  description: string | null
+}
 
 /** Turn yt-dlp's error text into one of Glance's error codes. */
 export function ytdlpError(stderr: string, url: string): GlanceError {
@@ -48,6 +58,9 @@ export async function probeUrl(t: Extract<Target, { type: 'url' }>): Promise<Med
   return {
     hasVideo, hasAudio,
     width: j.width ?? null, height: j.height ?? null,
+    captions: pickCaptions(j.subtitles, j.automatic_captions, j.language),
+    language: typeof j.language === 'string' ? j.language.split('-')[0] : null,
+    description: typeof j.description === 'string' && j.description.trim() ? j.description.trim().slice(0, 2000) : null,
     source: {
       url: t.url, platform, kind,
       title: j.title && j.title !== j.id ? String(j.title) : null,
@@ -59,7 +72,7 @@ export async function probeUrl(t: Extract<Target, { type: 'url' }>): Promise<Med
 }
 
 /** Read a local file's details with ffprobe. */
-export async function probeFile(path: string, origin = path): Promise<Omit<Media, 'source'> & { duration: number; title: string | null }> {
+export async function probeFile(path: string, origin = path): Promise<Pick<Media, 'hasVideo' | 'hasAudio' | 'width' | 'height'> & { duration: number; title: string | null }> {
   const r = await run(bin.ffprobe, ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', path], { timeoutMs: 60_000 })
   if (r.code !== 0) throw new GlanceError('invalid_request', `This file is not a video or audio file ffmpeg can read: ${origin}`, { param: 'url' })
   const j = JSON.parse(r.stdout.toString())

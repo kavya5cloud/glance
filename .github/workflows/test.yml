@@ -14,8 +14,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install ffmpeg and espeak-ng (for the speech test video)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng fonts-liberation
+      - name: Cache speech and text models
+        uses: actions/cache@v4
+        with:
+          path: ~/.glance/models
+          key: glance-models-${{ hashFiles('packages/core/src/whisper.ts', 'packages/core/src/ocr.ts') }}
       - run: npm ci
       - name: Test the video engine
         run: npm test -w @glance/core
